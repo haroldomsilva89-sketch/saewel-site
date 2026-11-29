@@ -1011,6 +1011,7 @@ document.addEventListener('click',function(ev){try{
             <div class="ac-list" id="acList"></div>
           </div>
           <span class="form-hint">Base com 5.562 municípios brasileiros com irradiação solar real</span>
+          <div id="avisoRegiao" style="display:none;margin-top:10px;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.45;"></div>
         </div>
         <div class="form-group full">
           <label class="form-label" for="enderecoInput">Endereço completo <span style="color:var(--cinza);font-weight:400;">(opcional — para irradiação mais precisa)</span></label>
@@ -1883,7 +1884,30 @@ function selCidade(c,irr){
   document.getElementById('geoLon').value='';
   const ajustePinBlock=document.getElementById('ajustePinBlock');
   if(ajustePinBlock)ajustePinBlock.style.display='none';
+  atualizarAvisoRegiao(c);
 }
+
+// ── ATENDIMENTO POR REGIÃO: SP = equipe própria · demais estados = parceiro local ──
+function atualizarAvisoRegiao(cidadeUf){
+  const box = document.getElementById('avisoRegiao');
+  if(!box) return;
+  const uf = (String(cidadeUf||'').split(' - ')[1]||'').trim().toUpperCase();
+  if(!uf){ box.style.display='none'; return; }
+  if(uf === 'SP'){
+    box.style.background='rgba(74,222,128,0.10)';
+    box.style.border='1px solid rgba(74,222,128,0.35)';
+    box.innerHTML='✅ <strong>Atendimento com equipe própria Saewel</strong> no estado de São Paulo: projeto, instalação e suporte.';
+  } else {
+    box.style.background='rgba(96,165,250,0.10)';
+    box.style.border='1px solid rgba(96,165,250,0.35)';
+    box.innerHTML='🤝 <strong>Atendemos todo o Brasil.</strong> Para '+uf+', o projeto é feito pela Saewel e a instalação por um parceiro credenciado na sua região, com o mesmo padrão técnico.';
+  }
+  box.style.display='block';
+}
+document.getElementById('cidadeInput').addEventListener('change', function(){
+  const c = resolveCidade(this.value.trim());
+  atualizarAvisoRegiao(c || '');
+});
 
 // ── GEOCODIFICAÇÃO DE ENDEREÇO (opcional, para irradiação mais precisa) ──
 function distanciaKm(lat1,lon1,lat2,lon2){

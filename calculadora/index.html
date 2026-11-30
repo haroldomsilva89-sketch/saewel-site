@@ -1678,7 +1678,20 @@ document.addEventListener('click',function(ev){try{
     </div>
     <!-- QUALIFICAÇÃO PÓS-RESULTADO: forma de pagamento pretendida -->
     <div class="financiamento-wrap" id="financiamentoWrap">
-      <div class="financiamento-eyebrow">Só mais uma coisa</div>
+      <div class="financiamento-eyebrow">Só mais 3 perguntas rápidas</div>
+      <div class="financiamento-pergunta">O imóvel onde vai instalar é:</div>
+      <div class="financiamento-opcoes" id="qualifImovel" style="margin-bottom:20px;">
+        <button type="button" class="btn-financiamento" onclick="responderQualif('imovel','Próprio',this)">Próprio</button>
+        <button type="button" class="btn-financiamento" onclick="responderQualif('imovel','Em construção',this)">Em construção</button>
+        <button type="button" class="btn-financiamento" onclick="responderQualif('imovel','Alugado',this)">Alugado</button>
+      </div>
+      <div class="financiamento-pergunta">Quando você pretende instalar?</div>
+      <div class="financiamento-opcoes" id="qualifPrazo" style="margin-bottom:20px;">
+        <button type="button" class="btn-financiamento" onclick="responderQualif('prazo','Até 3 meses',this)">Até 3 meses</button>
+        <button type="button" class="btn-financiamento" onclick="responderQualif('prazo','Até 6 meses',this)">Até 6 meses</button>
+        <button type="button" class="btn-financiamento" onclick="responderQualif('prazo','Mais de 6 meses',this)">Mais de 6 meses</button>
+        <button type="button" class="btn-financiamento" onclick="responderQualif('prazo','Só pesquisando',this)">Só pesquisando</button>
+      </div>
       <div class="financiamento-pergunta">Como você pretende viabilizar o investimento?</div>
       <div class="financiamento-opcoes" id="financiamentoOpcoes">
         <button type="button" class="btn-financiamento" onclick="responderFinanciamento('À vista', this)">À vista</button>
@@ -2408,7 +2421,7 @@ async function salvarLead(dados) {
 // separada e leve — não re-salva o lead nem mexe no histórico de
 // revisões, só atualiza um campo na linha que já existe.
 async function responderFinanciamento(opcao, botaoClicado) {
-  document.querySelectorAll('.btn-financiamento').forEach(function(b){ b.classList.remove('selecionado'); });
+  document.querySelectorAll('#financiamentoOpcoes .btn-financiamento').forEach(function(b){ b.classList.remove('selecionado'); });
   botaoClicado.classList.add('selecionado');
   document.getElementById('financiamentoConfirmado').classList.add('show');
 
@@ -2427,6 +2440,27 @@ async function responderFinanciamento(opcao, botaoClicado) {
     });
   } catch(e) {
     console.log('Financiamento:', e);
+  }
+}
+
+// Qualificação pós-resultado (imóvel e prazo): mesma ideia do financiamento —
+// atualização leve na linha do lead, localizada pelo WhatsApp. No CRM, essas
+// respostas viram a "temperatura" do lead (quente / morno / frio).
+async function responderQualif(campo, valor, botaoClicado) {
+  const grupo = botaoClicado.parentNode;
+  grupo.querySelectorAll('.btn-financiamento').forEach(function(b){ b.classList.remove('selecionado'); });
+  botaoClicado.classList.add('selecionado');
+  try { gtag('event', 'qualificacao_' + campo, { valor: valor }); } catch(e) {}
+  if (!leadAtualWhats) return;
+  try {
+    await fetch('https://script.google.com/macros/s/AKfycbxNobXQq1zvxPqcF7VeSs8WIuQDQ1HxBjVqdSM49YW7PJWS4GPJ_ukSHJi8e_I58y3F/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'atualizarQualificacao', telefone: leadAtualWhats, campo: campo, valor: valor })
+    });
+  } catch(e) {
+    console.log('Qualificação:', e);
   }
 }
 

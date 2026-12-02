@@ -48,7 +48,7 @@ src="https://www.facebook.com/tr?id=552988121990638&ev=PageView&noscript=1"
     "author": { "@type": "Person", "name": "Haroldo M. Silva" },
     "publisher": { "@type": "Organization", "name": "Saewel Energia Solar" },
     "datePublished": "2026-06-09",
-    "dateModified": "2026-06-09",
+    "dateModified": "2026-12-02",
     "mainEntityOfPage": "https://www.saewelenergiasolar.com.br/blog/resolucao-normativa-1000-aneel-energia-solar/"
   }
   </script>
@@ -277,7 +277,7 @@ document.addEventListener('click',function(ev){try{
   <h1 class="article-title">Resolução Normativa <em>1000 da ANEEL</em>:<br>o que muda para energia solar em 2026</h1>
   <p class="article-subtitle">A REN 1000 consolidou décadas de regulação do setor elétrico brasileiro. Entenda o que mudou nos prazos de homologação, direitos do consumidor e procedimentos para quem tem ou quer instalar energia solar.</p>
   <div class="article-meta">
-    <span>📅 9 de junho de 2026</span>
+    <span>📅 9 de junho de 2026 · atualizado em 2 de dezembro de 2026</span>
     <span>⏱ 10 min de leitura</span>
     <span>✍️ Haroldo M. Silva · Técnico em Eletrotécnica (CFT/SP)</span>
   </div>
@@ -304,44 +304,49 @@ document.addEventListener('click',function(ev){try{
 
   <h3>Prazos máximos de homologação padronizados</h3>
   <p>Um dos avanços mais concretos da REN 1000 foi a padronização nacional dos prazos para conexão de sistemas de geração distribuída à rede. Antes, cada distribuidora trabalhava com prazos próprios, sem regulação clara sobre o que acontecia em caso de descumprimento.</p>
-  <p>Com a REN 1000, os prazos máximos ficaram definidos por potência instalada:</p>
+  <p>Com a REN 1000, os prazos máximos ficaram definidos por etapa e pelo tipo de conexão:</p>
 
   <div class="tech-table-wrap">
     <table>
       <thead>
         <tr>
-          <th>Potência do sistema</th>
-          <th>Prazo máximo para parecer de acesso</th>
-          <th>Prazo máximo para vistoria</th>
+          <th>Etapa</th>
+          <th>Caso</th>
+          <th>Prazo máximo da distribuidora</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Até 75 kWp (residencial/pequeno comercial)</td>
-          <td class="td-green">15 dias úteis</td>
-          <td class="td-green">30 dias corridos</td>
+          <td>Orçamento de conexão</td>
+          <td>Microgeração (até 75 kW), sem obras na rede</td>
+          <td class="td-green">15 dias</td>
         </tr>
         <tr>
-          <td>Entre 75 kWp e 5 MW</td>
-          <td class="td-gold">30 dias úteis</td>
-          <td class="td-gold">60 dias corridos</td>
+          <td>Orçamento de conexão</td>
+          <td>Microgeração com obras na rede</td>
+          <td class="td-gold">30 dias</td>
         </tr>
         <tr>
-          <td>Acima de 5 MW</td>
-          <td class="td-gold">60 dias úteis</td>
-          <td class="td-gold">90 dias corridos</td>
+          <td>Orçamento de conexão</td>
+          <td>Minigeração (acima de 75 kW)</td>
+          <td class="td-gold">45 dias</td>
+        </tr>
+        <tr>
+          <td>Vistoria e conexão</td>
+          <td>Baixa tensão / média tensão / alta tensão</td>
+          <td class="td-green">5 / 10 / 15 dias úteis</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p style="font-size:13px;color:var(--cinza)">*Prazos contados a partir do protocolo da solicitação com documentação completa. Documentação incompleta reinicia o prazo.</p>
+  <p style="font-size:13px;color:var(--cinza)">*Prazos contados a partir da solicitação com documentação completa. Enquanto houver pendência a cargo do consumidor, a contagem fica suspensa. A vistoria conta a partir da solicitação de vistoria, depois de instalado o sistema.</p>
 
   <h3>O que acontece se a distribuidora atrasar</h3>
   <p>A REN 1000 estabelece que, se a distribuidora não cumprir os prazos, o consumidor tem direito a <strong>compensação financeira automática</strong> na conta de luz — calculada sobre o valor da tarifa e o número de dias de atraso. Na prática, a CPFL Paulista e outras distribuidoras que já operavam com processos digitalizados raramente ultrapassam esses prazos para sistemas residenciais bem documentados.</p>
 
   <div class="callout callout-blue">
     <div class="callout-title">💡 Na prática em SJRP e região</div>
-    <p>Com a CPFL Paulista digitalizada e o portal SCDE funcionando, projetos residenciais bem documentados costumam ter parecer de acesso em 10 a 20 dias úteis e vistoria agendada em até 30 dias corridos — dentro dos limites da REN 1000. O gargalo costuma ser a documentação incompleta na primeira solicitação, que reinicia os prazos.</p>
+    <p>Com o processo de geração distribuída da CPFL Paulista todo digital, projetos residenciais bem documentados costumam receber o orçamento de conexão dentro dos 15 dias e ter a vistoria feita poucos dias depois de solicitada. O gargalo costuma ser a documentação incompleta na primeira solicitação, que gera pendência e trava o processo até ser corrigida.</p>
   </div>
 
   <div class="callout callout-green">
@@ -367,7 +372,7 @@ document.addEventListener('click',function(ev){try{
   <p>O consumidor tem direito de acompanhar o status do seu pedido de conexão em tempo real pelo portal da distribuidora. A distribuidora é obrigada a informar o motivo de qualquer pendência e dar prazo para que o consumidor regularize a documentação antes de indeferir o pedido.</p>
 
   <h3>Padronização do medidor bidirecional</h3>
-  <p>A substituição do medidor convencional pelo bidirecional — necessária para registrar tanto o consumo quanto a energia injetada na rede — é de <strong>responsabilidade e custo da distribuidora</strong>, não do consumidor. Qualquer tentativa de cobrar por esse serviço é irregular.</p>
+  <p>Na microgeração (até 75 kW), a adequação do medidor para o bidirecional — necessária para registrar tanto o consumo quanto a energia injetada na rede — é de <strong>responsabilidade e custo da distribuidora</strong>, não do consumidor. Qualquer tentativa de cobrar por esse serviço é irregular.</p>
 
   <h2>REN 1000 e o Fio B: a relação que todo consumidor solar precisa entender</h2>
   <p>A REN 1000 é o documento que regula o fornecimento, mas a questão do <strong>Fio B</strong> — a cobrança progressiva pelo uso da infraestrutura da rede elétrica para consumidores com geração solar — está regulamentada de forma complementar pela <strong>Lei 14.300/2022</strong>.</p>
@@ -384,7 +389,7 @@ document.addEventListener('click',function(ev){try{
   <p>A REN 1000 exige que toda a documentação técnica do projeto esteja em conformidade com as normas da distribuidora local. Um integrador que conhece os requisitos específicos da CPFL Paulista — formatos de arquivo, campos obrigatórios, especificações técnicas — consegue submeter uma solicitação correta na primeira tentativa, evitando pendências que reiniciam os prazos.</p>
 
   <h3>Na documentação do projeto</h3>
-  <p>Os documentos exigidos pela REN 1000 para sistemas de até 75 kWp incluem: diagrama unifilar, memorial descritivo, TRT do responsável técnico, especificações dos equipamentos e comprovante de conformidade dos módulos e inversores com as normas INMETRO/ABNT vigentes. Qualquer item faltante resulta em pendência que reinicia o prazo de 15 dias úteis.</p>
+  <p>Os documentos exigidos pela REN 1000 para sistemas de até 75 kWp incluem: diagrama unifilar, memorial descritivo, TRT do responsável técnico, especificações dos equipamentos e comprovante de conformidade dos módulos e inversores com as normas INMETRO/ABNT vigentes. Qualquer item faltante gera pendência, e o prazo de 15 dias só volta a correr depois que ela é resolvida.</p>
 
   <h3>No monitoramento pós-homologação</h3>
   <p>Após a homologação e a troca do medidor, a REN 1000 garante que os créditos de energia gerada sejam registrados corretamente na fatura a partir do mês seguinte. Se os créditos não aparecerem no prazo, o consumidor pode formalizar reclamação junto à ANEEL pelo canal de atendimento da agência.</p>

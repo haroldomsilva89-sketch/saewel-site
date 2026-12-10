@@ -1144,6 +1144,10 @@ document.addEventListener('click',function(ev){try{
             <option value="GD3">GD III — minigeração &gt;500kW remota/compartilhada (100% Fio B desde o início)</option>
           </select>
           <p style="font-size:11px;color:var(--cinza);margin:6px 0 0;">Só muda o cálculo do Fio B na simulação. Deixe em GD II salvo confirmação em contrário do caso.</p>
+          <label style="display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12px;color:var(--cinza);cursor:pointer;">
+            <input type="checkbox" id="distPequenaECR" style="width:auto;margin-top:2px;">
+            <span>Distribuidora pequena (mercado &lt; 700 GWh/ano, ex.: cooperativa como a CERNHE) — o ECR também atinge o GD I</span>
+          </label>
         </div>
 
         <div class="form-group">
@@ -1407,6 +1411,7 @@ document.addEventListener('click',function(ev){try{
             <tr><td style="color:var(--cinza);">Consumo médio mensal</td><td id="fCons">—</td></tr>
             <tr><td style="color:var(--cinza);">Tarifa utilizada</td><td id="fTar">—</td></tr>
             <tr><td style="color:var(--cinza);">Fio B aplicado (Lei 14.300)</td><td id="fFioB">—</td></tr>
+            <tr><td style="color:var(--cinza);">ECR (Lei 15.269/2025 · REN 1.176/2026)</td><td id="fECR">—</td></tr>
             <tr><td style="color:var(--cinza);">Fatura mínima (padrão de ligação)</td><td id="fFatMin">—</td></tr>
             <tr><td style="color:var(--cinza);">Investimento estimado*</td><td class="ouro" id="fInv">—</td></tr>
             <tr><td colspan="2" style="font-size:10px;color:rgba(155,163,173,0.8);padding:6px 12px;font-style:italic;">* Faixa estimada. Valor final definido após vistoria técnica.</td></tr>
@@ -1492,7 +1497,7 @@ document.addEventListener('click',function(ev){try{
         </thead>
         <tbody id="tabelaRetorno"></tbody>
       </table>
-      <p style="font-size:11px;color:rgba(155,163,173,0.9);margin-top:10px;" id="avisoLegalRetorno">* Inflação tarifária: 4% ao ano. ** Módulos perdem 20% de eficiência em 25 anos (0,8%/ano). *** Já considera o Fio B escalonado da Lei 14.300/2022 (estimativa).</p>
+      <p style="font-size:11px;color:rgba(155,163,173,0.9);margin-top:10px;" id="avisoLegalRetorno">* Inflação tarifária: 4% ao ano. ** Módulos perdem 20% de eficiência em 25 anos (0,8%/ano). *** Já considera o Fio B escalonado da Lei 14.300/2022 (estimativa). **** Considera o ECR (Encargo Complementar de Recursos, Lei 15.269/2025 e REN ANEEL 1.176/2026) a partir de 2027, com o fator preliminar de 52,4% sobre o benefício tarifário; o fator definitivo será publicado pela ANEEL e pode alterar a economia estimada.</p>
     </div>
 
     <!-- PÁGINA 5: ANÁLISE + AMBIENTAL -->
@@ -2790,6 +2795,22 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
   // Usamos uma estimativa conservadora de mercado; não substitui a fatura real após vistoria.
   const FIO_B_TUSD_PCT=0.30;
 
+  // ── ECR — Encargo Complementar de Recursos (Lei 15.269/2025, REN ANEEL 1.176/2026) ──
+  // A partir de 2027 reduz o benefício tarifário bancado pela CDE. Estimativa usada aqui:
+  // benefício = parcela da TUSD Fio B ainda NÃO cobrada da energia compensada
+  // (GD II: 1 − % do Fio B do ano; GD III: 0; GD I: 100% só em distribuidora < 700 GWh/ano).
+  // ECR = benefício × fator. Fator preliminar da ANEEL para 2027: 52,4% (projeção, sujeita a revisão).
+  const FATOR_ECR=0.524, ANO_INICIO_ECR=2027;
+  const distPequenaECR=!!(document.getElementById('distPequenaECR')||{}).checked;
+  function parcelaBeneficioECR(anoCalendario){
+    if(classeGDAtual==='GD1')return distPequenaECR?1:0;
+    return Math.max(0,1-fioBPercentualEfetivo(anoCalendario));
+  }
+  function ecrPercentual(anoCalendario){
+    if(anoCalendario<ANO_INICIO_ECR)return 0;
+    return parcelaBeneficioECR(anoCalendario)*FATOR_ECR;
+  }
+
   // Tabela mensal
   let credAcum=0;
   const fioBPctAno1=fioBPercentualEfetivo(ANO_ATUAL);
@@ -2802,7 +2823,7 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
     const cred=Math.max(0,sobra);
     const faltou=Math.max(0,cons-ger);
     const compensado=Math.min(cons,ger); // energia autoconsumida/compensada no mês, sujeita ao Fio B
-    const fioBValor=compensado*tarifa*FIO_B_TUSD_PCT*fioBPctAno1;
+    const fioBValor=compensado*tarifa*FIO_B_TUSD_PCT*(fioBPctAno1+ecrPercentual(ANO_ATUAL)); // Fio B + ECR (ECR só a partir de 2027)
     const fatSem=parseFloat((cons*tarifa).toFixed(2));
     const fatCom=parseFloat(Math.max(fatMin,faltou*tarifa+fioBValor).toFixed(2));
     return {mes:MESES[i],cons,ger,credMes:cred,fatSem,fatCom};
@@ -2828,7 +2849,8 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
     const anoCalendario=ANO_ATUAL+a;
     const compensadoAno=Math.min(totalCons,prod);
     const fioBAno=a===0?0:parseFloat((compensadoAno*tarAno*FIO_B_TUSD_PCT*fioBPercentualEfetivo(anoCalendario)).toFixed(2));
-    const ecoAno=a===0?0:parseFloat((prod*tarAno-fioBAno).toFixed(2));
+    const ecrAno=a===0?0:parseFloat((compensadoAno*tarAno*FIO_B_TUSD_PCT*ecrPercentual(anoCalendario)).toFixed(2));
+    const ecoAno=a===0?0:parseFloat((prod*tarAno-fioBAno-ecrAno).toFixed(2));
     ecoAnoArr.push(ecoAno);
     eco+=ecoAno;
     tabRet.push({ano:a,tar:tarAno.toFixed(2),prod:Math.round(prod),eco:eco.toFixed(2),res:(eco-inv_total).toFixed(2),status:eco>=inv_total?'Lucro':'Investimento'});
@@ -2926,6 +2948,13 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
   set('fCons',consumoMedio.toLocaleString('pt-BR')+' kWh/mês');set('fTar','R$ '+tarifa.toFixed(2)+'/kWh');
   const rotuloClasseGD={GD1:'GD I — isento',GD2:'GD II — padrão',GD3:'GD III — 100% desde o início'}[classeGDAtual]||'GD II — padrão';
   set('fFioB',(fioBPctAno1*100).toFixed(0)+'% da TUSD em '+ANO_ATUAL+' (estimado, '+rotuloClasseGD+')');
+  {
+    const anoEcr=Math.max(ANO_ATUAL,ANO_INICIO_ECR);
+    const pctEcr=parcelaBeneficioECR(anoEcr)*FATOR_ECR;
+    set('fECR', pctEcr>0
+      ? 'A partir de 2027 · fator preliminar de 52,4% sobre o benefício ('+rotuloClasseGD+'). Já incluso no retorno de 25 anos.'
+      : 'Não se aplica a este caso ('+rotuloClasseGD+(classeGDAtual==='GD1'?', distribuidora ≥ 700 GWh/ano':'')+').');
+  }
   set('fFatMin','R$ '+formatMoeda(fatMin)+' ('+consumoMinimo+' kWh — '+({mono:'monofásico',bi:'bifásico',tri:'trifásico'}[ligacao]||'monofásico')+')');
   const avisoMensal=document.getElementById('avisoLegalMensal');
   if(avisoMensal)avisoMensal.textContent='* Valores estimados. Já considera o Fio B ('+(fioBPctAno1*100).toFixed(0)+'% em '+ANO_ATUAL+', estimativa) sobre a energia compensada. Não considera possíveis cobranças de ICMS sobre a TUSD. Fatura mínima calculada sobre consumo mínimo de '+consumoMinimo+' kWh.';

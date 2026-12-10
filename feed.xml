@@ -6,7 +6,16 @@
     <description>Artigos técnicos, legislação, dados solares e simulações de economia para quem quer instalar energia solar no interior de SP.</description>
     <language>pt-BR</language>
     <atom:link href="https://www.saewelenergiasolar.com.br/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 13 Nov 2026 22:30:00 -0300</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:30:00 -0300</lastBuildDate>
+
+    <item>
+      <title>ECR: o novo encargo da geração distribuída e quanto ele muda na sua economia</title>
+      <link>https://www.saewelenergiasolar.com.br/blog/ecr-encargo-geracao-distribuida/</link>
+      <description>A partir de 2027, o ECR reduz parte do desconto de quem tem energia solar. Veja quem é atingido (GD II, GD III e GD I de cooperativas), o que significa o fator de 52,4% e como se proteger.</description>
+      <pubDate>Thu, 10 Dec 2026 00:30:00 -0300</pubDate>
+      <guid>https://www.saewelenergiasolar.com.br/blog/ecr-encargo-geracao-distribuida/</guid>
+      <enclosure url="https://www.saewelenergiasolar.com.br/social/ecr-encargo-geracao-distribuida-post.jpg" length="186849" type="image/jpeg"/>
+    </item>
 
     <item>
       <title>Tarifa Hora Certa: a conta por horário e por que a bateria ganha força</title>

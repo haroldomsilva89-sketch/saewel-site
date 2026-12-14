@@ -19,6 +19,10 @@
   .sub{color:var(--sub);margin-bottom:18px}
   model-viewer{width:100%;height:min(70vh,560px);background:linear-gradient(#cfe3f5,#eef3f8);border-radius:16px;--poster-color:transparent}
   .ar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--lar);color:#fff;border:0;border-radius:999px;padding:14px 22px;font:600 16px Poppins,sans-serif;box-shadow:0 6px 18px #0004;cursor:pointer;white-space:nowrap}
+  .modo{display:flex;gap:8px;margin:0 0 12px}
+  .modo button{flex:1;border:2px solid #2c3d5c;background:#17233a;color:var(--txt);border-radius:12px;padding:12px 10px;font:600 15px Poppins,sans-serif;cursor:pointer}
+  .modo button small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+  .modo button[aria-pressed="true"]{border-color:var(--lar);background:#2a1d14}
   .dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
   .k{background:#17233a;border-radius:12px;padding:14px}.k small{color:var(--sub);display:block;font-size:13px}.k b{font-size:22px}
   .dica{color:var(--sub);font-size:14px;line-height:1.6}
@@ -30,10 +34,15 @@
 <header><div class="logo">SAEWEL <span>ENERGIA SOLAR</span></div></header>
 <main>
   <h1>Seu sistema solar em 3D</h1>
-  <p class="sub">Gire com o dedo para ver de todos os lados. No celular, toque em "Ver no seu espaço".</p>
+  <p class="sub">Gire com o dedo para ver de todos os lados. No celular, escolha o modo e toque em "Ver no seu espaço".</p>
 
-  <model-viewer src="modelo.glb" alt="Casa com o sistema de energia solar"
-    ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+  <div class="modo" role="group" aria-label="Tamanho na realidade aumentada">
+    <button id="bMaq" aria-pressed="true">🏠 Maquete<small>cabe na mesa (escala 1:50)</small></button>
+    <button id="bReal" aria-pressed="false">📐 Tamanho real<small>para ver no terreno</small></button>
+  </div>
+
+  <model-viewer id="mv" src="maquete.glb" alt="Casa com o sistema de energia solar"
+    ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
     camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2000"
     camera-orbit="35deg 60deg auto" shadow-intensity="1" exposure="1.05">
     <button slot="ar-button" class="ar">📱 Ver no seu espaço</button>
@@ -45,9 +54,14 @@
     <div class="k"><small>Geração estimada</small><b>~1.670 kWh/mês</b></div>
     <div class="k"><small>Aproveitamento</small><b>88%</b></div>
   </div>
-  <p class="dica">Na realidade aumentada, aponte a câmera para o chão e espere aparecer o modelo. Dá para mover, girar e aumentar com os dedos.
+  <p class="dica">Na realidade aumentada, aponte a câmera para o chão (ou para a mesa, no modo maquete) com a luz acesa e mexa o celular devagar até a superfície ser reconhecida. Dá para arrastar e girar com o dedo. No modo tamanho real, afaste-se alguns passos: a casa aparece com as medidas de verdade.
   Geração estimada com base na posição do sol ao longo do ano e nas sombras do entorno; valores de referência.</p>
 </main>
+<script>
+  const mv=document.getElementById('mv'), bM=document.getElementById('bMaq'), bR=document.getElementById('bReal');
+  function modo(real){ mv.src=real?'modelo.glb':'maquete.glb'; bR.setAttribute('aria-pressed',real); bM.setAttribute('aria-pressed',!real); }
+  bM.addEventListener('click',()=>modo(false)); bR.addEventListener('click',()=>modo(true));
+</script>
 <footer>Saewel Energia Solar · <a href="/">saewelenergiasolar.com.br</a></footer>
 </body>
 </html>

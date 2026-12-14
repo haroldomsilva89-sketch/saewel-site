@@ -1,0 +1,28 @@
+{
+ "versao": 1,
+ "lat": -21.43,
+ "lon": -49.82,
+ "aproveitamento": 85,
+ "geracaoCeuLimpo": 1620,
+ "modulos": 36,
+ "kwp": 14.04,
+ "incl": 20,
+ "grupos": [
+  {
+   "g": 1,
+   "n": 26,
+   "kwp": 10.14,
+   "incl": 20,
+   "az": 256,
+   "sombra": 0.0676
+  },
+  {
+   "g": 2,
+   "n": 10,
+   "kwp": 3.9,
+   "incl": 20,
+   "az": 76,
+   "sombra": 0.0042
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seu sistema solar em 3D | Saewel Energia Solar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<style>
+  :root{--lar:#f26b1d;--azul:#14233f;--fundo:#0e1726;--card:#17233a;--txt:#e9eef6;--sub:#9fb0c8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,system-ui,sans-serif;background:var(--fundo);color:var(--txt);min-height:100vh}
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:960px;margin:0 auto}
+  .logo{font-weight:700;letter-spacing:.5px}.logo span{color:var(--lar)}
+  main{max-width:960px;margin:0 auto;padding:0 20px 40px}
+  h1{font-size:clamp(22px,5vw,32px);line-height:1.2;margin:8px 0 6px}
+  h2{font-size:clamp(18px,4vw,24px);margin:32px 0 6px}
+  .sub{color:var(--sub);margin-bottom:18px}
+  .modo{display:flex;gap:8px;margin:0 0 12px}
+  .modo button{flex:1;border:2px solid #2c3d5c;background:var(--card);color:var(--txt);border-radius:12px;padding:12px 10px;font:600 15px Poppins,sans-serif;cursor:pointer}
+  .modo button small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+  .modo button[aria-pressed="true"]{border-color:var(--lar);background:#2a1d14}
+  model-viewer{width:100%;height:min(70vh,560px);background:linear-gradient(#cfe3f5,#eef3f8);border-radius:16px}
+  .ar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--lar);color:#fff;border:0;border-radius:999px;padding:14px 22px;font:600 16px Poppins,sans-serif;box-shadow:0 6px 18px #0004;cursor:pointer;white-space:nowrap}
+  .dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+  .k{background:var(--card);border-radius:12px;padding:14px}.k small{color:var(--sub);display:block;font-size:13px}.k b{font-size:22px}
+  .graf{background:var(--card);border-radius:16px;padding:16px 12px 8px}
+  .graf svg{width:100%;height:auto;display:block}
+  .dica{color:var(--sub);font-size:14px;line-height:1.6;margin-top:12px}
+  footer{text-align:center;color:var(--sub);font-size:13px;padding:20px}
+  footer a{color:var(--lar)}
+  body.embed header,body.embed footer,body.embed h1{display:none}
+  body.embed main{padding:0}
+  #erro{display:none;color:var(--sub);text-align:center;padding:60px 20px}
+</style>
+</head>
+<body>
+<header><div class="logo">SAEWEL <span>ENERGIA SOLAR</span></div></header>
+<main>
+  <p id="erro">Este projeto em 3D ainda não está disponível. Fale com a Saewel Energia.</p>
+  <div id="conteudo">
+  <h1>Seu sistema solar em 3D</h1>
+  <p class="sub">Gire com o dedo para ver de todos os lados. No celular, escolha o modo e toque em "Ver no seu espaço".</p>
+
+  <div class="modo" role="group" aria-label="Tamanho na realidade aumentada">
+    <button id="bMaq" aria-pressed="true">🏠 Maquete<small>cabe na mesa (escala 1:50)</small></button>
+    <button id="bReal" aria-pressed="false">📐 Tamanho real<small>para ver no terreno</small></button>
+  </div>
+
+  <model-viewer id="mv" alt="Casa com o sistema de energia solar"
+    ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
+    camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2000"
+    camera-orbit="35deg 60deg auto" shadow-intensity="1" exposure="1.05">
+    <button slot="ar-button" class="ar">📱 Ver no seu espaço</button>
+  </model-viewer>
+
+  <div class="dados">
+    <div class="k"><small>Módulos</small><b id="dMod">–</b></div>
+    <div class="k"><small>Potência</small><b id="dKwp">–</b></div>
+    <div class="k"><small>Geração média</small><b id="dGen">–</b></div>
+    <div class="k"><small>Geração no ano</small><b id="dAno">–</b></div>
+  </div>
+
+  <h2>Geração mês a mês</h2>
+  <p class="sub" id="gSub">Calculando com o clima da sua região…</p>
+  <div class="graf"><svg id="graf" viewBox="0 0 640 300" role="img" aria-label="Geração estimada por mês"></svg></div>
+  <p class="dica" id="gNota">Estimativa com o clima típico da região (PVGIS, Comissão Europeia), a posição do sol ao longo do ano, as sombras do entorno e as perdas do sistema. A geração real varia de ano para ano conforme o clima.</p>
+
+  <p class="dica">Na realidade aumentada, aponte a câmera para o chão (ou para a mesa, no modo maquete) com a luz acesa e mexa o celular devagar até a superfície ser reconhecida. No modo tamanho real, afaste-se alguns passos: a casa aparece com as medidas de verdade.</p>
+  </div>
+</main>
+<footer>Saewel Energia Solar · <a href="/">saewelenergiasolar.com.br</a></footer>
+<script>
+  // Consulta de clima (Apps Script público "Saewel PVGIS")
+  const PVGIS_URL = 'https://script.google.com/macros/s/AKfycbxSfM-AWFOZqx9wqrrcBj14NFuqn9PVgHTCAR0QlFPz86nqDwdal-zpOAJU1yKl5AO_/exec';
+
+  const PAR=new URLSearchParams(location.search), NUM=PAR.get('n')||'';
+  if (PAR.get('embed')==='1') document.body.classList.add('embed');
+  const OK=/^[A-Za-z0-9-]{5,40}$/.test(NUM), BASE='/proposta/'+encodeURIComponent(NUM)+'/';
+  const mv=document.getElementById('mv'), bM=document.getElementById('bMaq'), bR=document.getElementById('bReal');
+  function semProjeto(){ document.getElementById('conteudo').style.display='none'; document.getElementById('erro').style.display='block'; }
+  if (OK) mv.src=BASE+'maquete.glb'; else semProjeto();
+  function modo(real){ if(!OK) return; mv.src=BASE+(real?'modelo.glb':'maquete.glb'); bR.setAttribute('aria-pressed',real); bM.setAttribute('aria-pressed',!real); }
+  bM.addEventListener('click',()=>modo(false)); bR.addEventListener('click',()=>modo(true));
+
+  const $=id=>document.getElementById(id), fmt=v=>Math.round(v).toLocaleString('pt-BR');
+  const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+  function grafico(m){
+    const W=640,H=300,L=46,B=34,T=24,R=8, max=Math.max(...m)*1.15, bw=(W-L-R)/12, med=m.reduce((a,b)=>a+b,0)/12;
+    const y=v=>T+(H-T-B)*(1-v/max), ns='http://www.w3.org/2000/svg', svg=$('graf'); svg.textContent='';
+    const el=(t,a,txt)=>{const e=document.createElementNS(ns,t); for(const k in a) e.setAttribute(k,a[k]); if(txt!==undefined) e.textContent=txt; svg.appendChild(e); return e;};
+    const passo=max>3000?1000:max>1200?500:max>600?200:100;
+    for(let v=0;v<=max;v+=passo){ el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#2c3d5c','stroke-width':1}); el('text',{x:L-6,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#9fb0c8'},fmt(v)); }
+    m.forEach((v,i)=>{ const x=L+i*bw+bw*0.15, w=bw*0.7;
+      el('rect',{x,y:y(v),width:w,height:y(0)-y(v),rx:4,fill:'#f26b1d'});
+      el('text',{x:x+w/2,y:y(v)-5,'text-anchor':'middle','font-size':10,fill:'#e9eef6'},fmt(v));
+      el('text',{x:x+w/2,y:H-B+18,'text-anchor':'middle','font-size':12,fill:'#9fb0c8'},MES[i]); });
+    el('line',{x1:L,x2:W-R,y1:y(med),y2:y(med),stroke:'#ffd34d','stroke-width':1.5,'stroke-dasharray':'6 4'});
+    el('text',{x:W-R,y:y(med)-6,'text-anchor':'end','font-size':11,fill:'#ffd34d'},'média '+fmt(med)+' kWh');
+    el('text',{x:4,y:14,'font-size':11,fill:'#9fb0c8'},'kWh');
+  }
+
+  if (OK) fetch(BASE+'dados.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{
+    $('dMod').textContent=d.modulos; $('dKwp').textContent=String(d.kwp).replace('.',',')+' kWp';
+    $('dGen').textContent='~'+fmt(d.geracaoCeuLimpo)+' kWh/mês';
+    const q=PVGIS_URL+'?lat='+d.lat+'&lon='+d.lon+'&g='+encodeURIComponent(JSON.stringify(d.grupos));
+    return fetch(q).then(r=>r.json()).then(r=>{
+      if(!r.ok||!Array.isArray(r.mensal)) throw new Error(r.erro||'pvgis');
+      $('dGen').textContent='~'+fmt(r.anual/12)+' kWh/mês'; $('dAno').textContent=fmt(r.anual)+' kWh';
+      const mn=Math.min(...r.mensal), mx=Math.max(...r.mensal);
+      $('gSub').textContent=`Do mês mais fraco (${MES[r.mensal.indexOf(mn)]}, ${fmt(mn)} kWh) ao mais forte (${MES[r.mensal.indexOf(mx)]}, ${fmt(mx)} kWh).`;
+      grafico(r.mensal);
+    });
+  }).catch(e=>{ if(e===0){ semProjeto(); return; } $('gSub').textContent='Não foi possível carregar a geração mês a mês agora. Tente recarregar a página.'; });
+  // altura para a proposta (iframe)
+  if (window.parent!==window){ const env=()=>parent.postMessage({sec3dAltura:document.documentElement.scrollHeight},'*'); new ResizeObserver(env).observe(document.body); env(); }
+</script>
+</body>
+</html>

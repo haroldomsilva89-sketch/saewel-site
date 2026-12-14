@@ -3271,7 +3271,7 @@ function verificarModoVisualizacao() {
         if (naoEncontrado) naoEncontrado.style.display = 'block';
         return;
       }
-      if (dados.html) { document.open(); document.write(dados.html); document.close(); return; } // proposta completa salva no Drive
+      if (dados.html) { document.open(); document.write(dados.html); document.close(); anexar3DProposta(numProposta); return; } // proposta completa salva no Drive
       const set2 = function(id, val) { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
       set2('rvNome', dados.nome);
       set2('rvCidade', [dados.cidade, dados.perfil].filter(Boolean).join(' · '));
@@ -3298,6 +3298,37 @@ function verificarModoVisualizacao() {
     });
 }
 verificarModoVisualizacao();
+
+// (14/12) 3D + realidade aumentada + geração mês a mês na proposta.
+// Se existir a pasta /proposta/<Nº>/ no site (modelo.glb, maquete.glb e dados.json,
+// exportados pela página "Desenho de telhado"), acrescenta a seção no fim da proposta.
+function anexar3DProposta(num) {
+  if (!/^[A-Za-z0-9-]{5,40}$/.test(num || '')) return;
+  fetch('/proposta/' + encodeURIComponent(num) + '/dados.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d) return;
+      const url = '/proposta/3d/?n=' + encodeURIComponent(num);
+      const st = document.createElement('style');
+      st.textContent = '#sec3d{max-width:960px;margin:32px auto;padding:20px;border:1px solid rgba(200,146,42,.35);border-radius:16px;background:#0e1726;color:#e9eef6;font-family:Outfit,system-ui,sans-serif}' +
+        '#sec3d h2{font-size:22px;margin:0 0 6px}#sec3d p{color:#9fb0c8;margin:0 0 14px;font-size:14px}' +
+        '#sec3d iframe{width:100%;height:1180px;border:0;border-radius:12px;background:#0e1726}' +
+        '#sec3d a{display:inline-block;margin-top:12px;background:#f26b1d;color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px}' +
+        '@media print{#sec3d{display:none!important}}';
+      document.head.appendChild(st);
+      const sec = document.createElement('section');
+      sec.id = 'sec3d';
+      sec.innerHTML = '<h2>🏠 Seu sistema em 3D</h2>' +
+        '<p>Gire a casa com o dedo, veja a geração mês a mês com o clima da sua região e, no celular, coloque o sistema no seu espaço com a realidade aumentada.</p>' +
+        '<iframe src="' + url + '&embed=1" title="Sistema solar em 3D" loading="lazy" allow="xr-spatial-tracking; fullscreen"></iframe>' +
+        '<a href="' + url + '" target="_blank" rel="noopener">📱 Abrir em tela cheia / Ver no seu espaço</a>';
+      document.body.appendChild(sec);
+      window.addEventListener('message', function (ev) {
+        if (ev.origin === location.origin && ev.data && ev.data.sec3dAltura) sec.querySelector('iframe').style.height = Math.min(2400, ev.data.sec3dAltura + 10) + 'px';
+      });
+    })
+    .catch(function () {});
+}
 
 // ═══════════════════════════════════════════
 const JINKO_MODS = [

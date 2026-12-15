@@ -34,6 +34,11 @@
   body.embed header,body.embed footer,body.embed h1{display:none}
   body.embed main{padding:0}
   #erro{display:none;color:var(--sub);text-align:center;padding:60px 20px}
+  .etapas{display:none;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .etapas button{flex:1 1 110px;border:2px solid #2c3d5c;background:var(--card);color:var(--txt);border-radius:12px;padding:10px 8px;font:600 14px Poppins,sans-serif;cursor:pointer}
+  .etapas button small{display:block;font-weight:400;font-size:11px;color:var(--sub)}
+  .etapas button[aria-pressed="true"]{border-color:var(--lar);background:#2a1d14}
+  .leg{display:none;color:var(--sub);font-size:13px;margin:8px 0 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
 </style>
 </head>
 <body>
@@ -49,12 +54,15 @@
     <button id="bReal" aria-pressed="false">📐 Tamanho real<small>para ver no terreno</small></button>
   </div>
 
+  <div class="etapas" id="etapas" role="group" aria-label="Etapas do projeto"></div>
+
   <model-viewer id="mv" alt="Casa com o sistema de energia solar"
     ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
     camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2000"
     camera-orbit="35deg 60deg auto" shadow-intensity="1" exposure="1.05">
     <button slot="ar-button" class="ar">📱 Ver no seu espaço</button>
   </model-viewer>
+  <p class="leg" id="leg"><i style="background:#f26b1d"></i>etapa em destaque<i style="background:#ffd34d"></i>módulos a adquirir<i style="background:#6b7280"></i>usina existente</p>
 
   <div class="dados">
     <div class="k"><small>Módulos</small><b id="dMod">–</b></div>
@@ -105,16 +113,49 @@
     el('text',{x:4,y:14,'font-size':11,fill:'#9fb0c8'},'kWh');
   }
 
+  let D=null, PV=null, SEL=0, ETS=[];
+  const etOf=g=>g.etapa===undefined?1:+g.etapa;
+  function cards(){
+    const gs=D.grupos.filter(g=>etOf(g)>0&&(!ETS.length||etOf(g)<=SEL));
+    const n=ETS.length?gs.reduce((t,g)=>t+(+g.n||0),0):D.modulos, kwp=ETS.length?gs.reduce((t,g)=>t+(+g.kwp||0),0):+D.kwp;
+    $('dMod').textContent=fmt(n); $('dKwp').textContent=kwp.toFixed(2).replace('.',',')+' kWp';
+    if(!PV){ if(!ETS.length) $('dGen').textContent='~'+fmt(D.geracaoCeuLimpo)+' kWh/mês'; return; }
+    const ids=new Set(gs.map(g=>+g.g)), m=new Array(12).fill(0);
+    PV.grupos.forEach(r=>{ if(ids.has(+r.g)) r.mensal.forEach((v,i)=>m[i]+=+v); });
+    const ano=m.reduce((a,b)=>a+b,0);
+    $('dGen').textContent='~'+fmt(ano/12)+' kWh/mês'; $('dAno').textContent=fmt(ano)+' kWh';
+    const mn=Math.min(...m), mx=Math.max(...m);
+    $('gSub').textContent=(ETS.length?(SEL===ETS[ETS.length-1]?'Projeto completo. ':'Até a etapa '+SEL+'. '):'')+`Do mês mais fraco (${MES[m.indexOf(mn)]}, ${fmt(mn)} kWh) ao mais forte (${MES[m.indexOf(mx)]}, ${fmt(mx)} kWh).`;
+    grafico(m);
+  }
+  // materiais por etapa no modelo (modulo_N, moldura_N, estrutura_N; "c" = a adquirir)
+  function pintar(){
+    if(!ETS.length||!mv.model) return;
+    mv.model.materials.forEach(mt=>{
+      const k=/^(modulo|moldura|estrutura)_(\d+)(c?)$/.exec(mt.name||''); if(!k) return;
+      const e=+k[2], vis=e===0||e<=SEL, atual=e===SEL&&e>0, pb=mt.pbrMetallicRoughness;
+      const base={modulo:e===0?[0.025,0.033,0.05]:[0.007,0.016,0.05],moldura:[0.55,0.58,0.62],estrutura:[0.4,0.43,0.47]}[k[1]];
+      let c=base; if(k[1]==='moldura'&&atual) c=k[3]?[1,0.66,0.07]:[0.9,0.15,0.01];
+      mt.setAlphaMode(vis?'OPAQUE':'BLEND'); pb.setBaseColorFactor([...c,vis?1:0]);
+    });
+  }
+  mv.addEventListener('load',pintar);
+  function etapasUI(){
+    const box=$('etapas'); box.style.display='flex'; $('leg').style.display='block';
+    box.innerHTML=ETS.map(e=>{const gs=D.grupos.filter(g=>etOf(g)>0&&etOf(g)<=e), n=gs.reduce((t,g)=>t+(+g.n||0),0);
+      return `<button data-e="${e}" aria-pressed="${e===SEL}">${e===ETS[ETS.length-1]&&ETS.length>1?'Tudo':'Etapa '+e}<small>${e===1||ETS.length===1?'':'até a etapa '+e+' · '}${n} módulos</small></button>`;}).join('');
+    box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ SEL=+b.dataset.e; box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); pintar(); cards(); }));
+  }
+
   if (OK) fetch(BASE+'dados.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{
-    $('dMod').textContent=d.modulos; $('dKwp').textContent=String(d.kwp).replace('.',',')+' kWp';
-    $('dGen').textContent='~'+fmt(d.geracaoCeuLimpo)+' kWh/mês';
-    const q=PVGIS_URL+'?lat='+d.lat+'&lon='+d.lon+'&g='+encodeURIComponent(JSON.stringify(d.grupos));
+    D=d; ETS=[...new Set(d.grupos.filter(g=>g.etapa!==undefined&&+g.etapa>0).map(g=>+g.etapa))].sort((a,b)=>a-b);
+    if(ETS.length){ SEL=ETS[ETS.length-1]; etapasUI(); pintar(); $('gNota').textContent+=' A usina existente não entra nos totais. Na realidade aumentada pelo app do celular, o modelo aparece completo.'; }
+    cards();
+    const gq=d.grupos.filter(g=>etOf(g)>0).map(({g,kwp,incl,az,sombra})=>({g,kwp,incl,az,sombra}));
+    const q=PVGIS_URL+'?lat='+d.lat+'&lon='+d.lon+'&g='+encodeURIComponent(JSON.stringify(gq));
     return fetch(q).then(r=>r.json()).then(r=>{
       if(!r.ok||!Array.isArray(r.mensal)) throw new Error(r.erro||'pvgis');
-      $('dGen').textContent='~'+fmt(r.anual/12)+' kWh/mês'; $('dAno').textContent=fmt(r.anual)+' kWh';
-      const mn=Math.min(...r.mensal), mx=Math.max(...r.mensal);
-      $('gSub').textContent=`Do mês mais fraco (${MES[r.mensal.indexOf(mn)]}, ${fmt(mn)} kWh) ao mais forte (${MES[r.mensal.indexOf(mx)]}, ${fmt(mx)} kWh).`;
-      grafico(r.mensal);
+      PV=r; cards();
     });
   }).catch(e=>{ if(e===0){ semProjeto(); return; } $('gSub').textContent='Não foi possível carregar a geração mês a mês agora. Tente recarregar a página.'; });
   // altura para a proposta (iframe)

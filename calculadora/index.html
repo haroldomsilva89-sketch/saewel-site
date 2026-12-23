@@ -1191,7 +1191,7 @@ document.addEventListener('click',function(ev){try{
           <div style="display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap;">
             <div class="slider-val"><span id="consumoVal">300</span> kWh/mês</div>
             <span style="font-size:12px;color:var(--cinza);">ou digite:</span>
-            <input type="number" id="consumoManual" class="form-input" style="width:110px;" min="50" max="50000" placeholder="kWh" aria-label="Consumo médio mensal, em kWh, digitado manualmente">
+            <input type="text" inputmode="decimal" autocomplete="off" id="consumoManual" class="form-input" style="width:110px;" placeholder="kWh" aria-label="Consumo médio mensal, em kWh, digitado manualmente">
           </div>
           <span class="form-hint">Média da conta: residencial 150–400 kWh · comercial 500–5000 kWh</span>
         </div>
@@ -1201,18 +1201,18 @@ document.addEventListener('click',function(ev){try{
       <div id="modoMensal" style="display:none;">
         <label class="form-label" style="margin-bottom:10px;display:block;">Consumo dos últimos 12 meses (kWh) <span style="color:var(--ouro-claro);">*</span></label>
         <div class="consumo-meses">
-          <div class="consumo-mes"><label for="m0">Jan</label><input type="number" class="mes-input" id="m0" placeholder="kWh" min="0" aria-label="Consumo de janeiro em kWh"></div>
-          <div class="consumo-mes"><label for="m1">Fev</label><input type="number" class="mes-input" id="m1" placeholder="kWh" min="0" aria-label="Consumo de fevereiro em kWh"></div>
-          <div class="consumo-mes"><label for="m2">Mar</label><input type="number" class="mes-input" id="m2" placeholder="kWh" min="0" aria-label="Consumo de março em kWh"></div>
-          <div class="consumo-mes"><label for="m3">Abr</label><input type="number" class="mes-input" id="m3" placeholder="kWh" min="0" aria-label="Consumo de abril em kWh"></div>
-          <div class="consumo-mes"><label for="m4">Mai</label><input type="number" class="mes-input" id="m4" placeholder="kWh" min="0" aria-label="Consumo de maio em kWh"></div>
-          <div class="consumo-mes"><label for="m5">Jun</label><input type="number" class="mes-input" id="m5" placeholder="kWh" min="0" aria-label="Consumo de junho em kWh"></div>
-          <div class="consumo-mes"><label for="m6">Jul</label><input type="number" class="mes-input" id="m6" placeholder="kWh" min="0" aria-label="Consumo de julho em kWh"></div>
-          <div class="consumo-mes"><label for="m7">Ago</label><input type="number" class="mes-input" id="m7" placeholder="kWh" min="0" aria-label="Consumo de agosto em kWh"></div>
-          <div class="consumo-mes"><label for="m8">Set</label><input type="number" class="mes-input" id="m8" placeholder="kWh" min="0" aria-label="Consumo de setembro em kWh"></div>
-          <div class="consumo-mes"><label for="m9">Out</label><input type="number" class="mes-input" id="m9" placeholder="kWh" min="0" aria-label="Consumo de outubro em kWh"></div>
-          <div class="consumo-mes"><label for="m10">Nov</label><input type="number" class="mes-input" id="m10" placeholder="kWh" min="0" aria-label="Consumo de novembro em kWh"></div>
-          <div class="consumo-mes"><label for="m11">Dez</label><input type="number" class="mes-input" id="m11" placeholder="kWh" min="0" aria-label="Consumo de dezembro em kWh"></div>
+          <div class="consumo-mes"><label for="m0">Jan</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m0" placeholder="kWh" aria-label="Consumo de janeiro em kWh"></div>
+          <div class="consumo-mes"><label for="m1">Fev</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m1" placeholder="kWh" aria-label="Consumo de fevereiro em kWh"></div>
+          <div class="consumo-mes"><label for="m2">Mar</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m2" placeholder="kWh" aria-label="Consumo de março em kWh"></div>
+          <div class="consumo-mes"><label for="m3">Abr</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m3" placeholder="kWh" aria-label="Consumo de abril em kWh"></div>
+          <div class="consumo-mes"><label for="m4">Mai</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m4" placeholder="kWh" aria-label="Consumo de maio em kWh"></div>
+          <div class="consumo-mes"><label for="m5">Jun</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m5" placeholder="kWh" aria-label="Consumo de junho em kWh"></div>
+          <div class="consumo-mes"><label for="m6">Jul</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m6" placeholder="kWh" aria-label="Consumo de julho em kWh"></div>
+          <div class="consumo-mes"><label for="m7">Ago</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m7" placeholder="kWh" aria-label="Consumo de agosto em kWh"></div>
+          <div class="consumo-mes"><label for="m8">Set</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m8" placeholder="kWh" aria-label="Consumo de setembro em kWh"></div>
+          <div class="consumo-mes"><label for="m9">Out</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m9" placeholder="kWh" aria-label="Consumo de outubro em kWh"></div>
+          <div class="consumo-mes"><label for="m10">Nov</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m10" placeholder="kWh" aria-label="Consumo de novembro em kWh"></div>
+          <div class="consumo-mes"><label for="m11">Dez</label><input type="text" inputmode="decimal" autocomplete="off" class="mes-input" id="m11" placeholder="kWh" aria-label="Consumo de dezembro em kWh"></div>
         </div>
         <span class="form-hint" style="margin-top:8px;display:block;">Preencha os valores da sua conta de energia — permite gerar o gráfico Consumo × Geração mês a mês</span>
       </div>
@@ -1514,6 +1514,7 @@ document.addEventListener('click',function(ev){try{
         <div class="kpi-box"><div class="kpi-icon">⏱️</div><div class="kpi-num" id="aPay">—</div><div class="kpi-lbl">Payback do investimento</div></div>
         <div class="kpi-box"><div class="kpi-icon">💰</div><div class="kpi-num" id="aEco25">—</div><div class="kpi-lbl">Economia líquida em 25 anos</div></div>
       </div>
+      <p id="avisoAnalise" style="font-size:11px;color:rgba(155,163,173,0.9);margin:-18px 0 26px;line-height:1.5;">Projeção estimada, não é garantia de resultado. TIR e VPL (desconto de 6% ao ano) usam o valor de referência da faixa de investimento e as economias de 25 anos, com reajuste tarifário de 4% ao ano. Não incluem limpeza, manutenção, eventual troca do inversor nem juros de financiamento.</p>
       <div class="prop-sec-title" style="font-size:20px;">Retorno <em>Ambiental</em> em 25 anos</div>
       <div class="ambiental-grid">
         <div class="amb-box"><div class="amb-icon">🌫️</div><div class="amb-num" id="ambCO2">—</div><div class="amb-lbl">toneladas de CO₂ que não serão emitidas na atmosfera</div></div>
@@ -1786,6 +1787,9 @@ let leadAtualWhats = '';
 let leadAtualCidade = '';
 // Fator de variação mensal de irradiação (base = 1.0)
 const VAR_MES = [1.08,1.15,1.05,0.97,0.88,0.83,0.82,0.92,0.93,0.97,0.97,1.04];
+// Mesma curva para o CONSUMO, ajustada para a média dar exatamente 1,0: assim o
+// consumo médio digitado pelo cliente é o mesmo que aparece na proposta.
+const VAR_CONSUMO = VAR_MES.map(f => f * 12 / VAR_MES.reduce((a,b) => a+b, 0));
 let modoConsumo = 'medio';
 
 // ── DADOS SOLARES (carregados de forma assíncrona) ──
@@ -2332,7 +2336,26 @@ const slider=document.getElementById('consumo');
 const valEl=document.getElementById('consumoVal');
 const manual=document.getElementById('consumoManual');
 slider.addEventListener('input',()=>{valEl.textContent=slider.value;manual.value='';});
-manual.addEventListener('input',()=>{if(manual.value){valEl.textContent=manual.value;slider.value=Math.min(manual.value,5000);}});
+manual.addEventListener('input',()=>{const v=lerKwh(manual.value);if(v>0){valEl.textContent=v.toLocaleString('pt-BR');slider.value=Math.min(v,5000);}});
+
+// ── LEITURA DO CONSUMO (22/12/2026) ──
+// "4.557" (ponto de milhar) era lido como 4 kWh e gerava proposta de 1,24 kWp
+// com economia e payback negativos. Aceita 4557 · 4.557 · 4 557 · 4.557,5 · 350,5 · 350.5
+function lerKwh(texto){
+  let t=String(texto==null?'':texto).replace(/kwh.*$/i,'').replace(/\s/g,'');
+  if(/^\d{1,3}([.,]\d{3})+$/.test(t)) t=t.replace(/[.,]/g,'');          // 4.557 ou 4,557 = milhar
+  else if(t.includes(',')) t=t.replace(/\./g,'').replace(',','.');       // vírgula decimal
+  return /^\d+(\.\d+)?$/.test(t)?parseFloat(t):0;
+}
+// Devolve a mensagem de erro, ou '' se o consumo permite uma simulação válida.
+// Perto da taxa mínima da ligação a economia fica zerada ou negativa.
+function erroConsumo(consumoMedio,ligacao){
+  const minimo=({mono:30,bi:50,tri:100})[ligacao]||30;
+  const piso=Math.max(50,minimo*1.5);
+  if(!(consumoMedio>0)) return 'Informe o consumo médio em kWh. Ex.: 450 ou 4.557.';
+  if(consumoMedio<piso) return 'O consumo informado ('+Math.round(consumoMedio).toLocaleString('pt-BR')+' kWh/mês) é muito baixo para simular nessa ligação (mínimo '+piso+' kWh). Confira o valor em kWh na sua conta de luz — não é o valor em reais.';
+  return '';
+}
 
 // ── MÁSCARA TELEFONE ──
 document.getElementById('telefone').addEventListener('input',function(){
@@ -2504,6 +2527,25 @@ function pularEnderecoPrompt() {
   document.getElementById('enderecoPromptWrap').style.display = 'none';
 }
 
+// ── REGRAS TARIFÁRIAS (usadas na estimativa rápida e na proposta) ──
+// O cliente paga conforme as regras do ano em que o sistema é ligado, não do
+// ano da proposta. PRAZO_CONEXAO_DIAS = tempo médio entre proposta e conexão.
+const PRAZO_CONEXAO_DIAS=90;
+const FIO_B_TUSD_PCT=0.30;                      // parcela estimada da tarifa que é Fio B
+const FATOR_ECR=0.524, ANO_INICIO_ECR=2027;     // fator preliminar da ANEEL para 2027
+function anoConexao(){
+  return new Date(Date.now()+PRAZO_CONEXAO_DIAS*24*3600*1000).getFullYear();
+}
+function fioBPercentual(anoCalendario){
+  if(anoCalendario<=2023)return 0.15;
+  if(anoCalendario===2024)return 0.30;
+  if(anoCalendario===2025)return 0.45;
+  if(anoCalendario===2026)return 0.60;
+  if(anoCalendario===2027)return 0.75;
+  if(anoCalendario===2028)return 0.90;
+  return 1.00; // 2029 em diante
+}
+
 // ── CALCULAR ──
 // Estimativa rápida: mesma lógica de consumo/cidade do calcular(), mas sem
 // exigir nome/WhatsApp — resolve a fricção de pedir contato antes de mostrar
@@ -2524,27 +2566,26 @@ function estimativaRapida(){
   if(modoConsumo==='mensal'){
     let consumosMes=[];
     for(let i=0;i<12;i++){
-      const v=parseFloat(document.getElementById('m'+i).value)||0;
+      const v=lerKwh(document.getElementById('m'+i).value);
       consumosMes.push(v);
     }
     const preenchidos=consumosMes.filter(v=>v>0);
     if(preenchidos.length===0){showToast('Informe o consumo de pelo menos um mês pra ver a estimativa.');return;}
     consumoMedio=Math.round(preenchidos.reduce((a,b)=>a+b,0)/preenchidos.length);
   } else {
-    consumoMedio=parseInt(manual.value||slider.value);
+    consumoMedio=Math.round(lerKwh(manual.value||slider.value));
   }
+  const erroCons=erroConsumo(consumoMedio,document.getElementById('ligacao').value);
+  if(erroCons){showToast(erroCons,modoConsumo==='mensal'?'':'consumoManual');return;}
 
-  // Desconta o consumo mínimo obrigatório (taxa de disponibilidade), que nunca
-  // é compensável — mesma lógica da simulação completa, só que simplificada.
-  // Isso aproxima bem mais a estimativa rápida do valor real da proposta.
+  // Mesma regra da proposta completa: a economia é limitada pela taxa mínima e
+  // pelo Fio B + ECR do ano de conexão. Mostrada como faixa de ±5%.
   const minimoKwh = {mono:30, bi:50, tri:100}[document.getElementById('ligacao').value] || 30;
-  const consumoCompensavel = Math.max(0, consumoMedio - minimoKwh);
-
-  // Fração média do consumo efetivamente compensada (considera Fio B — Lei
-  // 14.300). Mostrado como faixa pra não passar falsa precisão numa
-  // estimativa sem visita técnica.
-  const economiaMin=Math.round(consumoCompensavel*tarifa*0.80);
-  const economiaMax=Math.round(consumoCompensavel*tarifa*0.90);
+  const ano = anoConexao(), fioB = fioBPercentual(ano);
+  const encargos = FIO_B_TUSD_PCT*(fioB+(ano>=ANO_INICIO_ECR?(1-fioB)*FATOR_ECR:0));
+  const economia = Math.min(consumoMedio-minimoKwh, consumoMedio*(1-encargos))*tarifa;
+  const economiaMin=Math.round(economia*0.95);
+  const economiaMax=Math.round(economia*1.05);
 
   document.getElementById('estimativaRapidaValor').textContent =
     'R$ ' + economiaMin.toLocaleString('pt-BR') + ' a R$ ' + economiaMax.toLocaleString('pt-BR') + ' / mês';
@@ -2573,9 +2614,10 @@ async function calcular(){
 
   // Consumo mensal
   let consumosMes=[];
+  let consumoInformado=0; // valor que o cliente digitou, antes da variação mensal
   if(modoConsumo==='mensal'){
     for(let i=0;i<12;i++){
-      const v=parseFloat(document.getElementById('m'+i).value)||0;
+      const v=lerKwh(document.getElementById('m'+i).value);
       consumosMes.push(v);
     }
     if(consumosMes.every(v=>v===0)){showToast('Informe o consumo de pelo menos um mês.');return;}
@@ -2583,10 +2625,17 @@ async function calcular(){
     const media=consumosMes.filter(v=>v>0).reduce((a,b)=>a+b,0)/consumosMes.filter(v=>v>0).length;
     consumosMes=consumosMes.map(v=>v>0?v:Math.round(media));
   } else {
-    const med=parseInt(manual.value||slider.value);
-    consumosMes=VAR_MES.map(f=>Math.round(med*f));
+    const med=Math.round(lerKwh(manual.value||slider.value));
+    consumoInformado=med;
+    consumosMes=VAR_CONSUMO.map(f=>Math.round(med*f));
   }
-  const consumoMedio=Math.round(consumosMes.reduce((a,b)=>a+b,0)/12);
+  const consumoMedio=consumoInformado||Math.round(consumosMes.reduce((a,b)=>a+b,0)/12);
+
+  // Projeto customizado não passa por esta trava (o dimensionamento é manual)
+  if(!(typeof pcAtivo==='function' && pcAtivo())){
+    const erroCons=erroConsumo(modoConsumo==='mensal'?consumoMedio:consumoInformado,ligacao);
+    if(erroCons){showToast(erroCons,modoConsumo==='mensal'?'':'consumoManual');return;}
+  }
 
   // Modo atendente: projeto customizado (fluxo separado, só com ?interno=1)
   if(typeof pcAtivo==='function' && pcAtivo()){
@@ -2771,16 +2820,7 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
   // ── FIO B ESCALONADO (Lei 14.300/2022) ──
   // Percentual da TUSD Fio B cobrado sobre a energia compensada, por ano civil.
   // Fonte: cronograma legal — 2023:15%, 2024:30%, 2025:45%, 2026:60%, 2027:75%, 2028:90%, 2029+:100%.
-  const ANO_ATUAL=new Date().getFullYear();
-  function fioBPercentual(anoCalendario){
-    if(anoCalendario<=2023)return 0.15;
-    if(anoCalendario===2024)return 0.30;
-    if(anoCalendario===2025)return 0.45;
-    if(anoCalendario===2026)return 0.60;
-    if(anoCalendario===2027)return 0.75;
-    if(anoCalendario===2028)return 0.90;
-    return 1.00; // 2029 em diante
-  }
+  const ANO_CONEXAO=anoConexao(); // regras do ano em que o sistema deve ser ligado
   // Aplica a Classe de GD selecionada (modo atendente, ?interno=1) por cima
   // do cronograma padrão: GD I é isento (direito adquirido, sistemas com
   // protocolo até 06/01/2023) e GD III paga 100% do Fio B desde o início
@@ -2793,14 +2833,14 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
   }
   // Parcela estimada da tarifa cheia que corresponde à TUSD Fio B (varia por concessionária/classe).
   // Usamos uma estimativa conservadora de mercado; não substitui a fatura real após vistoria.
-  const FIO_B_TUSD_PCT=0.30;
+  // (valor em FIO_B_TUSD_PCT, no bloco REGRAS TARIFÁRIAS)
 
   // ── ECR — Encargo Complementar de Recursos (Lei 15.269/2025, REN ANEEL 1.176/2026) ──
   // A partir de 2027 reduz o benefício tarifário bancado pela CDE. Estimativa usada aqui:
   // benefício = parcela da TUSD Fio B ainda NÃO cobrada da energia compensada
   // (GD II: 1 − % do Fio B do ano; GD III: 0; GD I: 100% só em distribuidora < 700 GWh/ano).
   // ECR = benefício × fator. Fator preliminar da ANEEL para 2027: 52,4% (projeção, sujeita a revisão).
-  const FATOR_ECR=0.524, ANO_INICIO_ECR=2027;
+  // (valores no bloco REGRAS TARIFÁRIAS)
   const distPequenaECR=!!(document.getElementById('distPequenaECR')||{}).checked;
   function parcelaBeneficioECR(anoCalendario){
     if(classeGDAtual==='GD1')return distPequenaECR?1:0;
@@ -2813,7 +2853,7 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
 
   // Tabela mensal
   let credAcum=0;
-  const fioBPctAno1=fioBPercentualEfetivo(ANO_ATUAL);
+  const fioBPctAno1=fioBPercentualEfetivo(ANO_CONEXAO);
   const tabMes=consumosMes.map((cons,i)=>{
     const ger=geracaoMensal[i];
     const credMes=Math.max(0,ger-cons);
@@ -2823,7 +2863,7 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
     const cred=Math.max(0,sobra);
     const faltou=Math.max(0,cons-ger);
     const compensado=Math.min(cons,ger); // energia autoconsumida/compensada no mês, sujeita ao Fio B
-    const fioBValor=compensado*tarifa*FIO_B_TUSD_PCT*(fioBPctAno1+ecrPercentual(ANO_ATUAL)); // Fio B + ECR (ECR só a partir de 2027)
+    const fioBValor=compensado*tarifa*FIO_B_TUSD_PCT*(fioBPctAno1+ecrPercentual(ANO_CONEXAO)); // Fio B + ECR (ECR só a partir de 2027)
     const fatSem=parseFloat((cons*tarifa).toFixed(2));
     const fatCom=parseFloat(Math.max(fatMin,faltou*tarifa+fioBValor).toFixed(2));
     return {mes:MESES[i],cons,ger,credMes:cred,fatSem,fatCom};
@@ -2846,21 +2886,35 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
   const tabRet=[];let eco=0;let prod=totalGer;let tarAno=tarifa;
   const ecoAnoArr=[]; // economia de cada ano civil, já líquida de Fio B, para reaproveitar em VPL/Eco10/Eco25
   for(let a=0;a<=25;a++){
-    const anoCalendario=ANO_ATUAL+a;
+    const anoCalendario=ANO_CONEXAO+Math.max(0,a-1); // ano 1 = ano da conexão, com a tarifa atual
     const compensadoAno=Math.min(totalCons,prod);
     const fioBAno=a===0?0:parseFloat((compensadoAno*tarAno*FIO_B_TUSD_PCT*fioBPercentualEfetivo(anoCalendario)).toFixed(2));
     const ecrAno=a===0?0:parseFloat((compensadoAno*tarAno*FIO_B_TUSD_PCT*ecrPercentual(anoCalendario)).toFixed(2));
-    const ecoAno=a===0?0:parseFloat((prod*tarAno-fioBAno-ecrAno).toFixed(2));
+    // Economia = conta sem solar − conta com solar. Geração acima do consumo não
+    // vira economia, e a conta com solar nunca fica abaixo da taxa mínima.
+    const contaSemAno=totalCons*tarAno;
+    const contaComAno=Math.max(consumoMinimo*12*tarAno,(totalCons-compensadoAno)*tarAno+fioBAno+ecrAno);
+    const ecoAno=a===0?0:parseFloat((contaSemAno-contaComAno).toFixed(2));
     ecoAnoArr.push(ecoAno);
     eco+=ecoAno;
     tabRet.push({ano:a,tar:tarAno.toFixed(2),prod:Math.round(prod),eco:eco.toFixed(2),res:(eco-inv_total).toFixed(2),status:eco>=inv_total?'Lucro':'Investimento'});
-    tarAno*=1.04;prod*=0.992; // 0.8% degradação anual
+    if(a>0){tarAno*=1.04;prod*=0.992;} // reajuste e degradação (0,8%) a partir do 2º ano
   }
 
-  // TIR (Newton-Raphson simplificado)
-  const fluxos=[-inv_total,...tabRet.slice(1).map(r=>parseFloat((r.prod*parseFloat(r.tar)-r.prod*parseFloat(tabRet[parseInt(r.ano)-1]?.tar||tarifa)).toFixed(2)))];
-  // TIR aproximada
-  const tirAprox=parseFloat((ecoAnual/inv_total*100).toFixed(1));
+  // TIR: taxa que zera o VPL do investimento e das 25 economias anuais (as mesmas
+  // da tabela de retorno, já com Fio B, ECR, degradação e taxa mínima).
+  // Bisseção: o VPL só diminui quando a taxa sobe, então a solução é única.
+  function vplNaTaxa(taxa){
+    let v=-inv_total;
+    for(let a=1;a<=25;a++) v+=ecoAnoArr[a]/Math.pow(1+taxa,a);
+    return v;
+  }
+  let tirMin=-0.99,tirMax=10;
+  for(let i=0;i<200;i++){
+    const meio=(tirMin+tirMax)/2;
+    if(vplNaTaxa(meio)>0) tirMin=meio; else tirMax=meio;
+  }
+  const tir=(tirMin+tirMax)/2*100;
   // VPL a 6%
   let vpl=-inv_total;
   for(let a=1;a<=25;a++){vpl+=ecoAnoArr[a]/Math.pow(1.06,a);}
@@ -2947,17 +3001,17 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
   // Financeiro
   set('fCons',consumoMedio.toLocaleString('pt-BR')+' kWh/mês');set('fTar','R$ '+tarifa.toFixed(2)+'/kWh');
   const rotuloClasseGD={GD1:'GD I — isento',GD2:'GD II — padrão',GD3:'GD III — 100% desde o início'}[classeGDAtual]||'GD II — padrão';
-  set('fFioB',(fioBPctAno1*100).toFixed(0)+'% da TUSD em '+ANO_ATUAL+' (estimado, '+rotuloClasseGD+')');
+  set('fFioB',(fioBPctAno1*100).toFixed(0)+'% da TUSD em '+ANO_CONEXAO+' (estimado, '+rotuloClasseGD+')');
   {
-    const anoEcr=Math.max(ANO_ATUAL,ANO_INICIO_ECR);
+    const anoEcr=Math.max(ANO_CONEXAO,ANO_INICIO_ECR);
     const pctEcr=parcelaBeneficioECR(anoEcr)*FATOR_ECR;
     set('fECR', pctEcr>0
-      ? 'A partir de 2027 · fator preliminar de 52,4% sobre o benefício ('+rotuloClasseGD+'). Já incluso no retorno de 25 anos.'
+      ? 'A partir de 2027 · fator preliminar de 52,4% sobre o benefício ('+rotuloClasseGD+'). Já incluso '+(ANO_CONEXAO>=ANO_INICIO_ECR?'na economia mensal e ':'')+'no retorno de 25 anos.'
       : 'Não se aplica a este caso ('+rotuloClasseGD+(classeGDAtual==='GD1'?', distribuidora ≥ 700 GWh/ano':'')+').');
   }
   set('fFatMin','R$ '+formatMoeda(fatMin)+' ('+consumoMinimo+' kWh — '+({mono:'monofásico',bi:'bifásico',tri:'trifásico'}[ligacao]||'monofásico')+')');
   const avisoMensal=document.getElementById('avisoLegalMensal');
-  if(avisoMensal)avisoMensal.textContent='* Valores estimados. Já considera o Fio B ('+(fioBPctAno1*100).toFixed(0)+'% em '+ANO_ATUAL+', estimativa) sobre a energia compensada. Não considera possíveis cobranças de ICMS sobre a TUSD. Fatura mínima calculada sobre consumo mínimo de '+consumoMinimo+' kWh.';
+  if(avisoMensal)avisoMensal.textContent='* Valores estimados. Já considera o Fio B ('+(fioBPctAno1*100).toFixed(0)+'%)'+(ecrPercentual(ANO_CONEXAO)>0?' e o ECR':'')+' de '+ANO_CONEXAO+', ano previsto de conexão (estimativa), sobre a energia compensada. Não considera possíveis cobranças de ICMS sobre a TUSD. Fatura mínima calculada sobre consumo mínimo de '+consumoMinimo+' kWh.';
   set('fInv',inv_faixa);set('fEcoMes','R$ '+formatMoeda(ecoMensal)+'/mês');
   set('fEcoAno','R$ '+formatMoeda(ecoAnual)+'/ano');
   set('fPay',payback_min.toFixed(1)+' a '+payback_max.toFixed(1)+' anos (estimado)');
@@ -2969,7 +3023,7 @@ async function gerar({nome,tel,cidade,irr,consumosMes,consumoMedio,tarifa,perfil
   setTimeout(()=>pf.style.width=paybackPct+'%',100);
 
   // Análise
-  set('aTIR',tirAprox.toFixed(1)+'%');set('aVPL','R$ '+vplFmt);
+  set('aTIR',tir.toFixed(1).replace('.',',')+'% ao ano');set('aVPL','R$ '+vplFmt);
   set('aPay',payback_min.toFixed(1)+' a '+payback_max.toFixed(1)+' anos');set('aEco25','R$ '+formatMoeda(Math.round(e25)));
 
   // Ambiental
@@ -3962,7 +4016,7 @@ async function gerarProjetoCustom({nome,tel,cidade,irr,consumoMedio,tarifa,perfi
 
   // ── PÁG. 4: GERAÇÃO ──
   const maxG=Math.max(...r.ger.total,1);
-  const consMes=VAR_MES.map(f=>Math.round(consumoMedio*f));
+  const consMes=VAR_CONSUMO.map(f=>Math.round(consumoMedio*f));
   const linhasG=MESES_FULL.map((m,i)=>`<tr><td>${m}</td><td class="n">${pcFmt0(r.ger.on[i])}</td><td class="n">${pcFmt0(r.ger.hib[i])}</td>
       <td class="n"><b>${pcFmt0(r.ger.total[i])}</b></td><td class="n">${pcFmt0(consMes[i])}</td></tr>`).join('');
   const p4=pcPagina(`

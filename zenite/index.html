@@ -129,6 +129,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rep
     <div class="st"><span>Conexão</span><span id="sCon">—</span></div>
     <div class="st"><span>Microfone</span><span id="sMic">—</span></div>
     <div class="st"><span>Voz</span><span id="sVoz">—</span></div>
+    <select id="selVoz" title="Escolher a voz do Zênite" style="width:100%;margin-top:8px;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:3px;padding:7px;font:inherit;font-size:12px"></select>
+    <button class="cmd" style="margin-top:8px;text-align:center" onclick="falar('Olá, Haroldo. Zênite pronto para ajudar.')">▶ Testar voz</button>
   </aside>
 </div>
 
@@ -157,12 +159,27 @@ if(!TOKEN||!API){$('aviso').style.display='block';$('aviso').textContent='Abra o
 
 /* ---- voz (fala) ---- */
 let voz=null;
-function escolherVoz(){const vs=speechSynthesis.getVoices().filter(v=>/^pt(-|_)BR/i.test(v.lang));voz=vs.find(v=>/google/i.test(v.name))||vs.find(v=>/luciana|francisca|thalita|maria/i.test(v.name))||vs[0]||null;$('sVoz').textContent=voz?voz.name.replace(/Microsoft |Google /,'').slice(0,18):'padrão'}
+// vozes masculinas pt-BR mais comuns (Edge/Windows: Antonio, Daniel; outras: Donato, Fabio, Humberto, Julio, Nicolau, Valerio)
+const MASC=/antonio|daniel|donato|fabio|f[aá]bio|humberto|julio|nicolau|valerio|male|mascul/i;
+function escolherVoz(){
+  const vs=speechSynthesis.getVoices().filter(v=>/^pt(-|_)BR/i.test(v.lang));
+  if(!vs.length)return;
+  const salva=LS.get('zn_voz');
+  voz=vs.find(v=>v.name===salva)
+    ||vs.find(v=>MASC.test(v.name)&&/natural|online/i.test(v.name))
+    ||vs.find(v=>MASC.test(v.name))
+    ||vs.find(v=>/google/i.test(v.name))||vs[0];
+  const sel=$('selVoz');
+  sel.innerHTML=vs.map(v=>'<option'+(v===voz?' selected':'')+'>'+v.name+'</option>').join('');
+  sel.onchange=()=>{voz=vs.find(v=>v.name===sel.value)||voz;LS.set('zn_voz',voz.name);mostrarVoz();falar('Voz alterada.')};
+  mostrarVoz();
+}
+function mostrarVoz(){$('sVoz').textContent=voz?voz.name.replace(/Microsoft |Google | Online \(Natural\)| - Portuguese.*$/g,'').slice(0,18):'padrão'}
 if('speechSynthesis' in window){escolherVoz();speechSynthesis.onvoiceschanged=escolherVoz}else $('sVoz').textContent='indisponível';
 function falar(txt,depois){
   if(!('speechSynthesis' in window)){depois&&depois();return}
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';if(voz)u.voice=voz;u.rate=1.05;u.pitch=.95;
+  const u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';if(voz)u.voice=voz;u.rate=1.0;u.pitch=(voz&&MASC.test(voz.name))?.85:.95;
   u.onstart=()=>estado('falando','Falando');
   u.onend=()=>{estado('','Pronto');depois&&depois()};
   u.onerror=()=>{estado('','Pronto');depois&&depois()};

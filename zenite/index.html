@@ -191,6 +191,7 @@ async function enviar(txt){
   if(!TOKEN||!API)return;
   log(txt,true);$('disse').textContent=txt;$('disse').className='';
   estado('pensando','Processando');
+  if(/relat[oó]rio/i.test(txt))falar('Gerando o relatório, leva uns segundos.');
   let r;
   try{
     const res=await fetch(API+'?action=zenite&token='+encodeURIComponent(TOKEN)+'&q='+encodeURIComponent(txt));

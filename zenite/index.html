@@ -14,6 +14,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rep
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--ln);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
 .top b{color:var(--am);font-size:15px;letter-spacing:.32em}
 .top .r{text-align:right}
+.top .dir{display:flex;align-items:center;gap:16px}
+.nav{position:relative}
+.nav>button{background:#0E1217;color:var(--am);border:1px solid rgba(200,146,42,.45);border-radius:4px;padding:7px 12px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;text-transform:none}
+#navMenu{display:none;position:absolute;right:0;top:38px;background:#0E1217;border:1px solid var(--ln);border-radius:6px;padding:6px;min-width:210px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.5);text-transform:none;letter-spacing:0}
+#navMenu.show{display:block}
+#navMenu a{display:block;padding:8px 10px;border-radius:4px;color:var(--tx);text-decoration:none;font-size:13px;font-weight:600}
+#navMenu a:hover{background:rgba(240,125,26,.12)}
 #rel{color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:.1em}
 .main{display:grid;grid-template-columns:260px 1fr 260px;gap:18px;padding:18px 22px;min-height:calc(100vh - 54px)}
 .side{border:1px solid var(--ln);border-radius:4px;background:rgba(14,18,23,.65);padding:14px;font-size:12.5px;position:relative;overflow:hidden}
@@ -67,7 +74,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rep
 <body>
 <div class="top">
   <div><b>ZÊNITE</b>&nbsp;&nbsp;Saewel Energia</div>
-  <div class="r"><div id="rel">--:--:--</div><div id="dat"></div></div>
+  <div class="dir">
+    <div class="nav" id="nav" style="display:none"><button onclick="document.getElementById('navMenu').classList.toggle('show')">⚡ Navegar</button><div id="navMenu"></div></div>
+    <div class="r"><div id="rel">--:--:--</div><div id="dat"></div></div>
+  </div>
 </div>
 
 <div class="main">
@@ -148,6 +158,17 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 })();
 const TOKEN=LS.get('zn_t'),API=LS.get('zn_u');
 const orb=$('orb'),q=$('q');
+
+/* menu para voltar ao sistema (mesmas páginas do ⚡ Navegar) */
+(function(){
+  if(!TOKEN||!API)return;
+  const P=[['menu','🏠 Menu'],['crm','📇 Comercial (CRM)'],['visita','📋 Visita Técnica'],['engenharia','📐 Engenharia'],['desenho','🏠 Desenho de telhado'],
+    ['instalacao','🔧 Instalação'],['faturas','🧾 Faturas'],['monitoramento','📊 Monitoramento'],['manutencao','🛠️ Manutenção'],['financeiro','💰 Financeiro'],['metricas','📊 Métricas']];
+  const m=$('navMenu');
+  P.forEach(function(x){const a=document.createElement('a');a.href=API+'?page='+x[0]+'&token='+encodeURIComponent(TOKEN);a.textContent=x[1];m.appendChild(a)});
+  $('nav').style.display='block';
+  document.addEventListener('click',function(e){if(!$('nav').contains(e.target))m.classList.remove('show')});
+})();
 
 function relogio(){const d=new Date();$('rel').textContent=d.toLocaleTimeString('pt-BR');$('dat').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}
 relogio();setInterval(relogio,1000);

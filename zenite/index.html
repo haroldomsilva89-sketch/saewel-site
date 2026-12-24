@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Zênite · Saewel Energia</title>
+<style>
+:root{--bg:#07090C;--pn:#0E1217;--ln:rgba(200,146,42,.22);--am:#C8922A;--or:#F07D1A;--tx:#F3EEE6;--mu:#8C8576;--ok:#4FC38A;--er:#E5574B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 38%,#151009 0%,var(--bg) 62%);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--ln);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.top b{color:var(--am);font-size:15px;letter-spacing:.32em}
+.top .r{text-align:right}
+#rel{color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.main{display:grid;grid-template-columns:260px 1fr 260px;gap:18px;padding:18px 22px;min-height:calc(100vh - 54px)}
+.side{border:1px solid var(--ln);border-radius:4px;background:rgba(14,18,23,.65);padding:14px;font-size:12.5px;position:relative;overflow:hidden}
+.side h3{font-size:10.5px;letter-spacing:.22em;color:var(--am);font-weight:600;margin-bottom:10px;text-transform:uppercase}
+.side:after{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid var(--or);border-left:2px solid var(--or)}
+#log{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
+#log div{border-left:2px solid var(--ln);padding-left:8px;color:var(--mu)}
+#log div.eu{border-color:var(--am);color:var(--tx)}
+#log small{display:block;font-size:10px;letter-spacing:.1em;color:var(--mu)}
+.cmd{display:block;width:100%;text-align:left;background:none;border:1px solid var(--ln);color:var(--tx);border-radius:3px;padding:9px 10px;margin-bottom:8px;font:inherit;font-size:12.5px;cursor:pointer}
+.cmd:hover{border-color:var(--or);background:rgba(240,125,26,.08)}
+.centro{display:flex;flex-direction:column;align-items:center;gap:16px}
+.orb{position:relative;width:min(58vw,380px);aspect-ratio:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.g{transform-origin:200px 200px}
+.r1{animation:gira 40s linear infinite}.r2{animation:gira 26s linear infinite reverse}.r3{animation:gira 12s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.nucleo{transition:r .3s}
+.ouvindo .r3{animation-duration:3s}.ouvindo .r2{animation-duration:8s}
+.ouvindo .nucleo{animation:pulsa 1s ease-in-out infinite}
+.pensando .r1{animation-duration:4s}.pensando .r3{animation-duration:1.5s}
+.falando .nucleo{animation:pulsa .45s ease-in-out infinite}
+@keyframes pulsa{50%{r:64px}}
+.erro .nucleo{fill:url(#ge)}
+#estado{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--am)}
+#disse{min-height:24px;font-size:17px;text-align:center;max-width:620px;color:var(--tx)}
+#disse.parcial{color:var(--mu)}
+.card{width:min(100%,620px);border:1px solid var(--ln);background:rgba(14,18,23,.8);border-radius:4px;padding:14px 16px;display:none;position:relative}
+.card:before{content:"";position:absolute;right:0;bottom:0;width:18px;height:18px;border-right:2px solid var(--or);border-bottom:2px solid var(--or)}
+.card h2{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-bottom:8px}
+.card p{margin-bottom:4px}
+.card ul{list-style:none}
+.card li{padding:5px 0;border-bottom:1px dashed rgba(200,146,42,.15);font-variant-numeric:tabular-nums}
+.card li:last-child{border:0}
+.card a{display:inline-block;margin-top:10px;color:#0A0C0F;background:var(--am);padding:8px 14px;border-radius:3px;text-decoration:none;font-weight:700;font-size:13px}
+.conf{display:none;gap:10px;margin-top:10px}
+.conf button{flex:1;padding:10px;border-radius:3px;border:1px solid var(--am);background:none;color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.conf button.sim{background:var(--am);color:#0A0C0F}
+.entrada{display:flex;gap:8px;width:min(100%,620px)}
+.entrada input{flex:1;background:var(--pn);border:1px solid var(--ln);color:var(--tx);border-radius:3px;padding:11px 12px;font:inherit}
+.entrada input:focus{outline:none;border-color:var(--or)}
+.entrada button{background:var(--pn);border:1px solid var(--am);color:var(--am);border-radius:3px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+.dica{font-size:11.5px;color:var(--mu);text-align:center}
+.st{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(200,146,42,.12)}
+.st span:last-child{color:var(--tx)}
+.ok{color:var(--ok)!important}.er{color:var(--er)!important}
+#aviso{display:none;max-width:620px;border:1px solid var(--er);color:var(--tx);padding:12px 14px;border-radius:4px;font-size:13px}
+@media(max-width:900px){.main{grid-template-columns:1fr}.side{order:3}.orb{width:min(78vw,340px)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><b>ZÊNITE</b>&nbsp;&nbsp;Saewel Energia</div>
+  <div class="r"><div id="rel">--:--:--</div><div id="dat"></div></div>
+</div>
+
+<div class="main">
+  <aside class="side">
+    <h3>Registro</h3>
+    <div id="log"></div>
+  </aside>
+
+  <section class="centro">
+    <div id="aviso"></div>
+    <div class="orb" id="orb" title="Clique ou aperte espaço para falar">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="gn"><stop offset="0" stop-color="#FFE3A8"/><stop offset=".45" stop-color="#F07D1A"/><stop offset="1" stop-color="#7A3A08"/></radialGradient>
+          <radialGradient id="ge"><stop offset="0" stop-color="#FFC0B8"/><stop offset="1" stop-color="#8A1E14"/></radialGradient>
+          <radialGradient id="halo"><stop offset=".3" stop-color="#F07D1A" stop-opacity=".35"/><stop offset="1" stop-color="#F07D1A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="150" fill="url(#halo)"/>
+        <!-- arco do céu com o sol no zênite -->
+        <path d="M30 230 A170 170 0 0 1 370 230" fill="none" stroke="#C8922A" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 6"/>
+        <line x1="200" y1="8" x2="200" y2="36" stroke="#F07D1A" stroke-width="2"/>
+        <circle cx="200" cy="44" r="4" fill="#F07D1A"/>
+        <g class="g r1"><circle cx="200" cy="200" r="168" fill="none" stroke="#C8922A" stroke-opacity=".55" stroke-width="1"/>
+          <circle cx="200" cy="200" r="160" fill="none" stroke="#C8922A" stroke-opacity=".8" stroke-width="6" stroke-dasharray="1 12.4"/></g>
+        <g class="g r2"><circle cx="200" cy="200" r="132" fill="none" stroke="#F07D1A" stroke-width="3" stroke-dasharray="90 40 20 40 140 60 30 409"/></g>
+        <g class="g r3"><circle cx="200" cy="200" r="104" fill="none" stroke="#FFB45A" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="4 8"/>
+          <path d="M200 92 l6 10 h-12z" fill="#FFB45A"/></g>
+        <!-- raios -->
+        <g stroke="#C8922A" stroke-opacity=".5" stroke-width="1.2">
+          <line x1="200" y1="118" x2="200" y2="108"/><line x1="282" y1="200" x2="292" y2="200"/><line x1="200" y1="282" x2="200" y2="292"/><line x1="118" y1="200" x2="108" y2="200"/>
+          <line x1="258" y1="142" x2="265" y2="135"/><line x1="258" y1="258" x2="265" y2="265"/><line x1="142" y1="258" x2="135" y2="265"/><line x1="142" y1="142" x2="135" y2="135"/>
+        </g>
+        <circle class="nucleo" cx="200" cy="200" r="58" fill="url(#gn)"/>
+        <text x="200" y="206" text-anchor="middle" font-size="15" letter-spacing="5" fill="#2A1404" font-weight="700">Z</text>
+      </svg>
+    </div>
+    <div id="estado">Pronto</div>
+    <div id="disse"></div>
+    <div class="card" id="card">
+      <h2 id="cT"></h2>
+      <ul id="cL"></ul>
+      <a id="cA" target="_blank" rel="noopener" style="display:none">Abrir</a>
+      <div class="conf" id="conf"><button class="sim" onclick="enviar('confirma')">Confirma</button><button onclick="enviar('cancela')">Cancela</button></div>
+    </div>
+    <form class="entrada" onsubmit="event.preventDefault();const v=q.value.trim();if(v){enviar(v);q.value=''}">
+      <input id="q" placeholder="Ou digite um comando…" autocomplete="off">
+      <button>Enviar</button>
+    </form>
+    <div class="dica">Clique no sol ou aperte <b>espaço</b> para falar.</div>
+  </section>
+
+  <aside class="side">
+    <h3>Comandos</h3>
+    <button class="cmd" onclick="enviar(this.textContent)">Como estão as usinas hoje?</button>
+    <button class="cmd" onclick="enviar(this.textContent)">Relatório da usina do Sr. Eduardo</button>
+    <button class="cmd" onclick="enviar(this.textContent)">Quais cobranças vencem esta semana?</button>
+    <button class="cmd" onclick="q.value='Agenda visita do … dia … às …';q.focus()">Agenda visita do … dia … às …</button>
+    <h3 style="margin-top:18px">Sistema</h3>
+    <div class="st"><span>Conexão</span><span id="sCon">—</span></div>
+    <div class="st"><span>Microfone</span><span id="sMic">—</span></div>
+    <div class="st"><span>Voz</span><span id="sVoz">—</span></div>
+  </aside>
+</div>
+
+<script>
+/* Zênite — tela do assistente de voz. A chave de acesso e o endereço do
+   sistema chegam pelo link do Menu (#t=…&u=…), ficam só neste navegador e
+   saem da barra de endereço logo ao abrir. */
+const $=id=>document.getElementById(id);
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+(function(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('t'))LS.set('zn_t',h.get('t'));
+  if(h.get('u'))LS.set('zn_u',h.get('u'));
+  if(location.hash)history.replaceState(null,'',location.pathname);
+})();
+const TOKEN=LS.get('zn_t'),API=LS.get('zn_u');
+const orb=$('orb'),q=$('q');
+
+function relogio(){const d=new Date();$('rel').textContent=d.toLocaleTimeString('pt-BR');$('dat').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}
+relogio();setInterval(relogio,1000);
+
+function estado(s,txt){orb.className='orb '+s;$('estado').textContent=txt}
+function log(txt,eu){const d=document.createElement('div');if(eu)d.className='eu';d.innerHTML='<small>'+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(eu?' · você':' · Zênite')+'</small>';d.appendChild(document.createTextNode(txt));$('log').prepend(d)}
+
+if(!TOKEN||!API){$('aviso').style.display='block';$('aviso').textContent='Abra o Zênite pelo botão do Menu do sistema (só Admin).';$('sCon').textContent='sem acesso';$('sCon').className='er'}
+
+/* ---- voz (fala) ---- */
+let voz=null;
+function escolherVoz(){const vs=speechSynthesis.getVoices().filter(v=>/^pt(-|_)BR/i.test(v.lang));voz=vs.find(v=>/google/i.test(v.name))||vs.find(v=>/luciana|francisca|thalita|maria/i.test(v.name))||vs[0]||null;$('sVoz').textContent=voz?voz.name.replace(/Microsoft |Google /,'').slice(0,18):'padrão'}
+if('speechSynthesis' in window){escolherVoz();speechSynthesis.onvoiceschanged=escolherVoz}else $('sVoz').textContent='indisponível';
+function falar(txt,depois){
+  if(!('speechSynthesis' in window)){depois&&depois();return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';if(voz)u.voice=voz;u.rate=1.05;u.pitch=.95;
+  u.onstart=()=>estado('falando','Falando');
+  u.onend=()=>{estado('','Pronto');depois&&depois()};
+  u.onerror=()=>{estado('','Pronto');depois&&depois()};
+  speechSynthesis.speak(u);
+}
+
+/* ---- reconhecimento ---- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,ouvindo=false;
+if(SR){
+  rec=new SR();rec.lang='pt-BR';rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
+  rec.onstart=()=>{ouvindo=true;estado('ouvindo','Ouvindo');$('disse').textContent='';$('sMic').textContent='ativo';$('sMic').className='ok'};
+  rec.onresult=e=>{let fin='',par='';for(const r of e.results)(r.isFinal?fin+=r[0].transcript:par+=r[0].transcript);
+    $('disse').textContent=fin||par;$('disse').className=fin?'':'parcial';if(fin){rec.stop();enviar(fin.trim())}};
+  rec.onerror=e=>{ouvindo=false;if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('sMic').textContent='bloqueado';$('sMic').className='er';estado('erro','Microfone bloqueado');log('Permita o microfone para este site no navegador.')}else if(e.error!=='no-speech'&&e.error!=='aborted'){estado('erro','Não entendi')}else estado('','Pronto')};
+  rec.onend=()=>{ouvindo=false;if(orb.classList.contains('ouvindo'))estado('','Pronto')};
+  $('sMic').textContent='pronto';
+}else{$('sMic').textContent='sem suporte';$('sMic').className='er';$('disse').textContent='Este navegador não reconhece voz. Use o Chrome, ou digite o comando.'}
+
+function ouvir(){if(!rec||!TOKEN)return;if(ouvindo){rec.stop();return}speechSynthesis&&speechSynthesis.cancel();try{rec.start()}catch(e){}}
+orb.onclick=ouvir;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.activeElement!==q){e.preventDefault();ouvir()}});
+
+/* ---- conversa com o sistema ---- */
+async function enviar(txt){
+  if(!TOKEN||!API)return;
+  log(txt,true);$('disse').textContent=txt;$('disse').className='';
+  estado('pensando','Processando');
+  let r;
+  try{
+    const res=await fetch(API+'?action=zenite&token='+encodeURIComponent(TOKEN)+'&q='+encodeURIComponent(txt));
+    r=await res.json();$('sCon').textContent='online';$('sCon').className='ok';
+  }catch(e){
+    $('sCon').textContent='falhou';$('sCon').className='er';
+    r={ok:false,fala:'Não consegui falar com o sistema. Verifique a internet.'};
+  }
+  mostrar(r);log(r.fala||'');
+  falar(r.fala||'',()=>{if(r.confirmar&&rec)setTimeout(ouvir,250)});
+}
+function mostrar(r){
+  const c=$('card');
+  if(!r.titulo&&!r.linhas&&!r.link){c.style.display='none';if(!r.ok)estado('erro','Erro');return}
+  c.style.display='block';$('cT').textContent=r.titulo||'';
+  const ul=$('cL');ul.innerHTML='';(r.linhas||[]).forEach(l=>{const li=document.createElement('li');li.textContent=l;ul.appendChild(li)});
+  const a=$('cA');if(r.link&&/^https:\/\//.test(r.link)){a.href=r.link;a.style.display='inline-block';a.textContent='Abrir '+(r.titulo||'')}else a.style.display='none';
+  $('conf').style.display=r.confirmar?'flex':'none';
+}
+</script>
+</body>
+</html>

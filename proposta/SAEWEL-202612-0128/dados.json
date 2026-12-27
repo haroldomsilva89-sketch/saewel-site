@@ -15,7 +15,7 @@
    "kwp": 7.28,
    "incl": 20,
    "az": 339,
-   "sombra": 0,
+   "sombra": 0.0003,
    "etapa": 0,
    "etapaNome": "Usina existente"
   },

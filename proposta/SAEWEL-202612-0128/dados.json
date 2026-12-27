@@ -1,0 +1,123 @@
+{
+ "versao": 1,
+ "lat": -21.55,
+ "lon": -49.16,
+ "aproveitamento": 100,
+ "geracaoCeuLimpo": 13620,
+ "modulos": 160,
+ "kwp": 100.8,
+ "incl": 20,
+ "solo": true,
+ "grupos": [
+  {
+   "g": 1,
+   "n": 16,
+   "kwp": 7.28,
+   "incl": 20,
+   "az": 339,
+   "sombra": 0,
+   "etapa": 0,
+   "etapaNome": "Usina existente"
+  },
+  {
+   "g": 2,
+   "n": 18,
+   "kwp": 8.19,
+   "incl": 20,
+   "az": 339,
+   "sombra": 0.0041,
+   "etapa": 0,
+   "etapaNome": "Usina existente"
+  },
+  {
+   "g": 3,
+   "n": 26,
+   "kwp": 11.83,
+   "incl": 20,
+   "az": 339,
+   "sombra": 0.0032,
+   "etapa": 0,
+   "etapaNome": "Usina existente"
+  },
+  {
+   "g": 4,
+   "n": 30,
+   "kwp": 13.65,
+   "incl": 20,
+   "az": 339,
+   "sombra": 0.0045,
+   "etapa": 0,
+   "etapaNome": "Usina existente"
+  },
+  {
+   "g": 5,
+   "n": 30,
+   "kwp": 13.65,
+   "incl": 20,
+   "az": 339,
+   "sombra": 0.0054,
+   "etapa": 0,
+   "etapaNome": "Usina existente"
+  },
+  {
+   "g": 6,
+   "n": 16,
+   "kwp": 10.08,
+   "incl": 20,
+   "az": 0,
+   "sombra": 0,
+   "etapa": 1,
+   "etapaNome": "Min 7,3"
+  },
+  {
+   "g": 7,
+   "n": 14,
+   "kwp": 8.82,
+   "incl": 20,
+   "az": 0,
+   "sombra": 0,
+   "etapa": 2,
+   "etapaNome": "Lavador"
+  },
+  {
+   "g": 8,
+   "n": 6,
+   "kwp": 3.78,
+   "incl": 20,
+   "az": 0,
+   "sombra": 0,
+   "etapa": 3,
+   "etapaNome": "Borracharia"
+  },
+  {
+   "g": 9,
+   "n": 4,
+   "kwp": 2.52,
+   "incl": 20,
+   "az": 0,
+   "sombra": 0,
+   "etapa": 5,
+   "etapaNome": "Pousada"
+  },
+  {
+   "g": 10,
+   "n": 80,
+   "kwp": 50.4,
+   "incl": 20,
+   "az": 0,
+   "sombra": 0.0013,
+   "etapa": 4,
+   "etapaNome": "Híbrido"
+  },
+  {
+   "g": 11,
+   "n": 40,
+   "kwp": 25.2,
+   "incl": 20,
+   "az": 0,
+   "sombra": 0.0013,
+   "etapa": 5,
+   "etapaNome": "Pousada"
+  }
+ ]
+}

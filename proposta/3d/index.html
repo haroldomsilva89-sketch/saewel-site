@@ -115,6 +115,8 @@
 
   let D=null, PV=null, SEL=0, ETS=[];
   const etOf=g=>g.etapa===undefined?1:+g.etapa;
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nomeEt=e=>{ const g=D&&D.grupos.find(x=>etOf(x)===e&&x.etapaNome); return g?String(g.etapaNome):'Etapa '+e; };
   function cards(){
     const gs=D.grupos.filter(g=>etOf(g)>0&&(!ETS.length||etOf(g)<=SEL));
     const n=ETS.length?gs.reduce((t,g)=>t+(+g.n||0),0):D.modulos, kwp=ETS.length?gs.reduce((t,g)=>t+(+g.kwp||0),0):+D.kwp;
@@ -125,7 +127,7 @@
     const ano=m.reduce((a,b)=>a+b,0);
     $('dGen').textContent='~'+fmt(ano/12)+' kWh/mês'; $('dAno').textContent=fmt(ano)+' kWh';
     const mn=Math.min(...m), mx=Math.max(...m);
-    $('gSub').textContent=(ETS.length?(SEL===ETS[ETS.length-1]?'Projeto completo. ':'Até a etapa '+SEL+'. '):'')+`Do mês mais fraco (${MES[m.indexOf(mn)]}, ${fmt(mn)} kWh) ao mais forte (${MES[m.indexOf(mx)]}, ${fmt(mx)} kWh).`;
+    $('gSub').textContent=(ETS.length?(SEL===ETS[ETS.length-1]?'Projeto completo. ':'Até '+nomeEt(SEL)+'. '):'')+`Do mês mais fraco (${MES[m.indexOf(mn)]}, ${fmt(mn)} kWh) ao mais forte (${MES[m.indexOf(mx)]}, ${fmt(mx)} kWh).`;
     grafico(m);
   }
   // materiais por etapa no modelo (modulo_N, moldura_N, estrutura_N; "c" = a adquirir)
@@ -142,8 +144,8 @@
   mv.addEventListener('load',pintar);
   function etapasUI(){
     const box=$('etapas'); box.style.display='flex'; $('leg').style.display='block';
-    box.innerHTML=ETS.map(e=>{const gs=D.grupos.filter(g=>etOf(g)>0&&etOf(g)<=e), n=gs.reduce((t,g)=>t+(+g.n||0),0);
-      return `<button data-e="${e}" aria-pressed="${e===SEL}">${e===ETS[ETS.length-1]&&ETS.length>1?'Tudo':'Etapa '+e}<small>${e===1||ETS.length===1?'':'até a etapa '+e+' · '}${n} módulos</small></button>`;}).join('');
+    box.innerHTML=ETS.map((e,i)=>{const gs=D.grupos.filter(g=>etOf(g)>0&&etOf(g)<=e), n=gs.reduce((t,g)=>t+(+g.n||0),0), so=D.grupos.filter(g=>etOf(g)===e).reduce((t,g)=>t+(+g.n||0),0), ult=i===ETS.length-1&&ETS.length>1;
+      return `<button data-e="${e}" aria-pressed="${e===SEL}">${esc(nomeEt(e))}<small>${i===0||ETS.length===1?so+' módulos':'+'+so+' · '+(ult?'tudo: ':'')+n+' no total'}</small></button>`;}).join('');
     box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ SEL=+b.dataset.e; box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); pintar(); cards(); }));
   }
 

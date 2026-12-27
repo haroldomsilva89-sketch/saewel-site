@@ -89,8 +89,9 @@
   const OK=/^[A-Za-z0-9-]{5,40}$/.test(NUM), BASE='/proposta/'+encodeURIComponent(NUM)+'/';
   const mv=document.getElementById('mv'), bM=document.getElementById('bMaq'), bR=document.getElementById('bReal');
   function semProjeto(){ document.getElementById('conteudo').style.display='none'; document.getElementById('erro').style.display='block'; }
-  if (OK) mv.src=BASE+'maquete.glb'; else semProjeto();
-  function modo(real){ if(!OK) return; mv.src=BASE+(real?'modelo.glb':'maquete.glb'); bR.setAttribute('aria-pressed',real); bM.setAttribute('aria-pressed',!real); }
+  const V='?v='+Date.now(); // sempre a versão mais nova do modelo (pula o cache do site)
+  if (OK) mv.src=BASE+'maquete.glb'+V; else semProjeto();
+  function modo(real){ if(!OK) return; mv.src=BASE+(real?'modelo.glb':'maquete.glb')+V; bR.setAttribute('aria-pressed',real); bM.setAttribute('aria-pressed',!real); }
   bM.addEventListener('click',()=>modo(false)); bR.addEventListener('click',()=>modo(true));
 
   const $=id=>document.getElementById(id), fmt=v=>Math.round(v).toLocaleString('pt-BR');
@@ -149,7 +150,7 @@
     box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ SEL=+b.dataset.e; box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); pintar(); cards(); }));
   }
 
-  if (OK) fetch(BASE+'dados.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{
+  if (OK) fetch(BASE+'dados.json'+V,{cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{
     D=d; ETS=[...new Set(d.grupos.filter(g=>g.etapa!==undefined&&+g.etapa>0).map(g=>+g.etapa))].sort((a,b)=>a-b);
     if(ETS.length){ SEL=ETS[ETS.length-1]; etapasUI(); pintar(); $('gNota').textContent+=' A usina existente não entra nos totais. Na realidade aumentada pelo app do celular, o modelo aparece completo.'; }
     cards();

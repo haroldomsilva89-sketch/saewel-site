@@ -22,7 +22,7 @@
   .modo button{flex:1;border:2px solid #2c3d5c;background:var(--card);color:var(--txt);border-radius:12px;padding:12px 10px;font:600 15px Poppins,sans-serif;cursor:pointer}
   .modo button small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
   .modo button[aria-pressed="true"]{border-color:var(--lar);background:#2a1d14}
-  model-viewer{width:100%;height:min(70vh,560px);background:radial-gradient(ellipse at 50% 55%,#a3c47c 0%,#86a862 55%,#6a8a4c 100%);border-radius:16px}
+  model-viewer{width:100%;height:min(70vh,560px);background:linear-gradient(#cfe3f5,#eef3f8);border-radius:16px}
   .ar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--lar);color:#fff;border:0;border-radius:999px;padding:14px 22px;font:600 16px Poppins,sans-serif;box-shadow:0 6px 18px #0004;cursor:pointer;white-space:nowrap}
   .dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
   .k{background:var(--card);border-radius:12px;padding:14px}.k small{color:var(--sub);display:block;font-size:13px}.k b{font-size:22px}
@@ -59,7 +59,7 @@
   <model-viewer id="mv" alt="Casa com o sistema de energia solar"
     ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
     camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2000"
-    camera-orbit="35deg 55deg auto" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 75deg auto" shadow-intensity="1.2" shadow-softness="0.6" exposure="1.05">
+    camera-orbit="35deg 55deg 70%" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 75deg auto" shadow-intensity="1.2" shadow-softness="0.6" exposure="1.05">
     <button slot="ar-button" class="ar">📱 Ver no seu espaço</button>
   </model-viewer>
   <p class="leg" id="leg"><i style="background:#f26b1d"></i>etapa em destaque<i style="background:#ffd34d"></i>módulos a adquirir<i style="background:#6b7280"></i>usina existente</p>
@@ -143,6 +143,8 @@
     });
   }
   mv.addEventListener('load',pintar);
+  // chão da maquete: verde de gramado (no modelo vem claro demais)
+  mv.addEventListener('load',()=>{ (mv.model&&mv.model.materials||[]).forEach(mt=>{ if(mt.name==='chao'){ const pb=mt.pbrMetallicRoughness; pb.setBaseColorFactor([0.09,0.22,0.035,1]); pb.setRoughnessFactor(1); pb.setMetallicFactor(0); } }); });
   function etapasUI(){
     const box=$('etapas'); box.style.display='flex'; $('leg').style.display='block';
     box.innerHTML=ETS.map((e,i)=>{const gs=D.grupos.filter(g=>etOf(g)>0&&etOf(g)<=e), n=gs.reduce((t,g)=>t+(+g.n||0),0), so=D.grupos.filter(g=>etOf(g)===e).reduce((t,g)=>t+(+g.n||0),0), ult=i===ETS.length-1&&ETS.length>1;
